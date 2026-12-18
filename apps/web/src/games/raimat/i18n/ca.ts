@@ -1,6 +1,6 @@
 import type { RaimatCopy } from './types';
 
-/**
+/*
  * Catalán — diccionario de referencia del juego. Los demás locales deben
  * declarar exactamente estas claves (lo comprueba el tipo `RaimatCopy`).
  */
@@ -164,6 +164,10 @@ export const ca = {
     'La persona següent podrà registrar-se amb el seu nom i tindrà el seu propi intent puntuable. Les marques ja desades no es perden.',
   newPlayerConfirm: 'Sí, nou jugador',
   playingAsFmt: 'Juga: {name}',
+  installTitle: 'Instal·lar com a app',
+  installAction: 'Instal·lar Raimat',
+  installIosHint:
+    'A Safari, toca *Compartir* (el quadrat amb la fletxa cap amunt) i tria *«Afegir a la pantalla d’inici»*.',
   'hop.winShort': 'Has identificat la varietat «*Vista*»',
   'carn.winShort': 'Has identificat la marta',
   'hop.pathNote':

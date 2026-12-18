@@ -101,3 +101,8 @@ export const UserPlus = ({ size = 18 }: P) => (
     <path d="M2 21a7 7 0 0 1 14 0M19 8v6M16 11h6" />
   </Stroke>
 );
+export const Install = ({ size = 18 }: P) => (
+  <Stroke size={size}>
+    <path d="M12 3v12M7 10l5 5 5-5M4 19h16" />
+  </Stroke>
+);

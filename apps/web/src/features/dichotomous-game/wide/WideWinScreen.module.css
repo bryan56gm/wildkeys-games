@@ -126,78 +126,82 @@
   }
 }
 
-@container (min-width: 1000px) {
-  .gana {
-    display: grid;
-    grid-template-columns: 400px auto;
-    justify-content: center;
-    align-content: center;
-    gap: 26px 76px;
-    padding-bottom: 80px;
-    text-align: left;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .gana {
+      display: grid;
+      grid-template-columns: 400px auto;
+      justify-content: center;
+      align-content: center;
+      gap: 26px 76px;
+      padding-bottom: 80px;
+      text-align: left;
+    }
 
-  .medal {
-    grid-row: 1 / 4;
-    width: 400px;
-    height: 400px;
-  }
+    .medal {
+      grid-row: 1 / 4;
+      width: 400px;
+      height: 400px;
+    }
 
-  .gana h1 {
-    font-size: 74px;
-  }
+    .gana h1 {
+      font-size: 74px;
+    }
 
-  .gana h2 {
-    max-width: 520px;
-    font-size: 30px;
-  }
+    .gana h2 {
+      max-width: 520px;
+      font-size: 30px;
+    }
 
-  .tiempo {
-    font-size: 104px;
-  }
+    .tiempo {
+      font-size: 104px;
+    }
 
-  .det {
-    font-size: 20px;
-  }
+    .det {
+      font-size: 20px;
+    }
 
-  .sigue {
-    flex-direction: row;
-    gap: 30px;
-    max-width: none;
-  }
+    .sigue {
+      flex-direction: row;
+      gap: 30px;
+      max-width: none;
+    }
 
-  .cta {
-    width: auto;
-    min-width: 230px;
+    .cta {
+      width: auto;
+      min-width: 230px;
+    }
   }
 }
 
-@container (min-width: 1360px) {
-  .gana {
-    grid-template-columns: 480px auto;
-    gap: 30px 100px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1400px) {
+    .gana {
+      grid-template-columns: 480px auto;
+      gap: 30px 100px;
+    }
 
-  .medal {
-    width: 480px;
-    height: 480px;
-  }
+    .medal {
+      width: 480px;
+      height: 480px;
+    }
 
-  .gana h1 {
-    font-size: 92px;
-  }
+    .gana h1 {
+      font-size: 92px;
+    }
 
-  .gana h2 {
-    max-width: 600px;
-    font-size: 36px;
-  }
+    .gana h2 {
+      max-width: 600px;
+      font-size: 36px;
+    }
 
-  .tiempo {
-    font-size: 126px;
-  }
+    .tiempo {
+      font-size: 126px;
+    }
 
-  .det {
-    font-size: 23px;
+    .det {
+      font-size: 23px;
+    }
   }
 }
 

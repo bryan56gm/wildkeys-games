@@ -1,5 +1,5 @@
 import { RichText, plainText } from '@wkg/ui';
-import { Lock, Play, UserPlus } from './icons';
+import { Install, Lock, Play, UserPlus } from './icons';
 import base from './wide.module.css';
 import foot from './WideHomeFoot.module.css';
 import styles from './WideHomeScreen.module.css';
@@ -33,6 +33,10 @@ export interface WideHomeScreenProps {
     | undefined;
   /** Tablet compartida: quién juega ahora y el paso a la siguiente persona. */
   player?: { label: string; newPlayer: string; onNewPlayer(): void } | undefined;
+  /** Instalar como app: botón (Chrome, Android) o pasos de Safari (iPad). */
+  install?:
+    | { title: string; action: string; hint: string; mode: 'prompt' | 'ios'; onInstall(): void }
+    | undefined;
   wildkeysHref: string;
   onStart(): void;
 }
@@ -48,6 +52,7 @@ export function WideHomeScreen({
   sponsorLogoSrc,
   bonus,
   player,
+  install,
   wildkeysHref,
   onStart,
 }: WideHomeScreenProps) {
@@ -120,6 +125,23 @@ export function WideHomeScreen({
       ) : null}
 
       <div className={foot.pieh}>
+        {install ? (
+          <div className={foot.instalar}>
+            {install.mode === 'prompt' ? (
+              <button type="button" className={base.enl} onClick={install.onInstall}>
+                <Install />
+                {install.action}
+              </button>
+            ) : (
+              <>
+                <b>{install.title}</b>
+                <span>
+                  <RichText text={install.hint} />
+                </span>
+              </>
+            )}
+          </div>
+        ) : null}
         <p className={foot.foot}>
           <Credits text={copy.foot} href={wildkeysHref} />
         </p>

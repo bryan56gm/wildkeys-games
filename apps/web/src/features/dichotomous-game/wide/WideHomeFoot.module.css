@@ -84,35 +84,37 @@
   text-decoration: underline;
 }
 
-@container (min-width: 1000px) {
-  .jugador {
-    justify-content: flex-start;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .jugador {
+      justify-content: flex-start;
+    }
 
-  .luego {
-    margin: 0;
-    padding: 16px 0;
-  }
+    .luego {
+      margin: 0;
+      padding: 16px 0;
+    }
 
-  .mini {
-    width: 130px;
-    height: 78px;
-  }
+    .mini {
+      width: 130px;
+      height: 78px;
+    }
 
-  .luego b {
-    font-size: 23px;
-  }
+    .luego b {
+      font-size: 23px;
+    }
 
-  .luego small {
-    font-size: 16px;
-  }
+    .luego small {
+      font-size: 16px;
+    }
 
-  .pieh {
-    gap: 20px;
-  }
+    .pieh {
+      gap: 20px;
+    }
 
-  .foot {
-    font-size: 12.5px;
+    .foot {
+      font-size: 12.5px;
+    }
   }
 }
 
@@ -120,4 +122,25 @@
   .luego {
     padding: 8px 0;
   }
+}
+
+/* Instalar como app (solo tablet compartida y fuera de la app instalada). */
+.instalar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  max-width: 420px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--wk-muted-ink);
+}
+
+.instalar b {
+  color: var(--wk-green-800);
+}
+
+.instalar button {
+  min-height: 44px;
+  font-size: 15px;
 }

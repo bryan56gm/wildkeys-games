@@ -118,56 +118,62 @@
   text-transform: capitalize;
 }
 
-@container (min-width: 1000px) {
-  .podio {
-    height: auto;
-    min-height: 520px;
-    max-width: 430px;
-    margin-bottom: -28px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .podio {
+      height: auto;
+      min-height: 520px;
+      max-width: 430px;
+      margin-bottom: -28px;
+    }
 
-  .podio h1 {
-    font-size: 42px;
-  }
+    .podio h1 {
+      font-size: 42px;
+    }
 
-  .p1 .blo {
-    height: 270px;
-  }
+    .p1 .blo {
+      height: 270px;
+    }
 
-  .p2 .blo {
-    height: 195px;
-  }
+    .p2 .blo {
+      height: 195px;
+    }
 
-  .p3 .blo {
-    height: 135px;
-  }
-}
-
-@container (min-width: 1000px) and (max-width: 1130px) {
-  .podio {
-    min-height: 0;
-    max-width: 370px;
+    .p3 .blo {
+      height: 135px;
+    }
   }
 }
 
-@container (min-width: 1360px) {
-  .podio {
-    max-width: 470px;
+@media (orientation: landscape) {
+  @container (min-width: 1000px) and (max-width: 1130px) {
+    .podio {
+      min-height: 0;
+      max-width: 370px;
+    }
   }
+}
 
-  .podio h1 {
-    font-size: 50px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1400px) {
+    .podio {
+      max-width: 470px;
+    }
 
-  .p1 .blo {
-    height: 320px;
-  }
+    .podio h1 {
+      font-size: 50px;
+    }
 
-  .p2 .blo {
-    height: 230px;
-  }
+    .p1 .blo {
+      height: 320px;
+    }
 
-  .p3 .blo {
-    height: 160px;
+    .p2 .blo {
+      height: 230px;
+    }
+
+    .p3 .blo {
+      height: 160px;
+    }
   }
 }

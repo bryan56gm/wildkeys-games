@@ -44,7 +44,9 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        orientation: 'portrait',
+        // `any`: Raimat se enseña en tablet horizontal; en móvil la maqueta
+        // sigue siendo vertical sin bloquear el giro.
+        orientation: 'any',
         background_color: '#0d2f27',
         theme_color: '#278a5e',
         icons: [

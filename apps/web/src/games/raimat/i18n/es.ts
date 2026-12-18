@@ -1,6 +1,6 @@
 import type { RaimatCopy } from './types';
 
-/** Castellano. */
+/* Castellano. */
 export const es: RaimatCopy = {
   collab: 'WildKeys × Raimat Natura',
   wkHomeBody:
@@ -161,6 +161,10 @@ export const es: RaimatCopy = {
     'La siguiente persona podrá registrarse con su nombre y tendrá su propio intento puntuable. Las marcas ya guardadas no se pierden.',
   newPlayerConfirm: 'Sí, nuevo jugador',
   playingAsFmt: 'Juega: {name}',
+  installTitle: 'Instalar como app',
+  installAction: 'Instalar Raimat',
+  installIosHint:
+    'En Safari, toca *Compartir* (el cuadrado con la flecha hacia arriba) y elige *«Añadir a pantalla de inicio»*.',
   'hop.winShort': 'Has identificado la variedad «*Vista*»',
   'carn.winShort': 'Has identificado la marta',
   'hop.pathNote':

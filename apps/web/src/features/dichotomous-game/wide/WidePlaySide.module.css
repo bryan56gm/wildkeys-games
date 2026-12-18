@@ -96,66 +96,34 @@
   cursor: pointer;
 }
 
-@container (min-width: 1000px) {
-  .esp {
-    min-height: 166px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .esp {
+      min-height: 166px;
+    }
 
-  .sps li {
-    min-height: 40px;
-  }
+    /* El recorrido y «Deshacer paso» siempre abajo, aunque sobre altura. */
+    .traza {
+      align-self: end;
+    }
 
-  .s16 {
-    gap: 5px 7px;
-  }
+    .sps li {
+      min-height: 40px;
+    }
 
-  .s16 li {
-    min-height: 31px;
-    padding: 2px 4px;
-    font-size: 14px;
+    .s16 {
+      gap: 5px 7px;
+    }
+
+    .s16 li {
+      min-height: 31px;
+      padding: 2px 4px;
+      font-size: 14px;
+    }
   }
 }
 
-@container (min-width: 1360px) {
-  .esp {
-    grid-row: 1;
-    grid-column: 3;
-    min-height: 0;
-  }
-
-  .esp .cab > span {
-    font-size: 12px;
-    letter-spacing: 0.06em;
-  }
-
-  .traza {
-    grid-row: 2;
-    grid-column: 3;
-    flex-wrap: wrap;
-    align-self: start;
-  }
-
-  .traza > span {
-    width: 100%;
-  }
-
-  .traza ol {
-    flex: none;
-    width: 100%;
-  }
-
-  .sps,
-  .s16 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .sps li {
-    min-height: 44px;
-    font-size: 15px;
-  }
-
-  .s16 li {
-    min-height: 44px;
-    font-size: 15px;
-  }
+.des:disabled {
+  opacity: 0.45;
+  cursor: default;
 }

@@ -195,6 +195,10 @@ export interface AdaptiveCopy {
   newPlayerConfirm?: string;
   /** «Juega: {name}», junto al botón de nuevo jugador. */
   playingAsFmt?: string;
+  /** Instalar como app en la tablet: título, botón y pasos de Safari. */
+  installTitle?: string;
+  installAction?: string;
+  installIosHint?: string;
 }
 
 /** Textos opcionales por reto: los que pide la maqueta grande. */
@@ -221,6 +225,9 @@ export const SHARED_DEVICE_KEYS = [
   'newPlayerBody',
   'newPlayerConfirm',
   'playingAsFmt',
+  'installTitle',
+  'installAction',
+  'installIosHint',
 ] as const satisfies readonly (keyof AdaptiveCopy)[];
 
 export const ADAPTIVE_CHALLENGE_KEYS = [

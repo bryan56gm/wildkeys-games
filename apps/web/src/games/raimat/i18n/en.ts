@@ -1,6 +1,6 @@
 import type { RaimatCopy } from './types';
 
-/** Inglés. */
+/* Inglés. */
 export const en: RaimatCopy = {
   collab: 'WildKeys × Raimat Natura',
   wkHomeBody:
@@ -162,6 +162,10 @@ export const en: RaimatCopy = {
     'The next person can register with their own name and gets their own scored attempt. Saved times are kept.',
   newPlayerConfirm: 'Yes, new player',
   playingAsFmt: 'Playing: {name}',
+  installTitle: 'Install as an app',
+  installAction: 'Install Raimat',
+  installIosHint:
+    'In Safari, tap *Share* (the square with the arrow pointing up) and choose *“Add to Home Screen”*.',
   'hop.winShort': 'You identified the «*Vista*» variety',
   'carn.winShort': 'You identified the pine marten',
   'hop.pathNote':

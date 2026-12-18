@@ -234,35 +234,39 @@
   clip-path: ellipse(130% 100% at 50% 0);
 }
 
-@container (min-width: 1000px) {
-  .top {
-    padding: 16px 0 14px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .top {
+      padding: 16px 0 14px;
+    }
 
-  .lomas {
-    height: 160px;
-  }
+    .lomas {
+      height: 160px;
+    }
 
-  .prado {
-    display: block;
-    inset: 0 0 0 auto;
-    width: 53%;
-    height: auto;
-    clip-path: ellipse(100% 88% at 100% 50%);
-  }
+    .prado {
+      display: block;
+      inset: 0 0 0 auto;
+      width: 53%;
+      height: auto;
+      clip-path: ellipse(100% 88% at 100% 50%);
+    }
 
-  .cancha {
-    inset: 0 auto 0 0;
-    width: 50%;
-    height: auto;
-    clip-path: ellipse(100% 88% at 0 50%);
+    .cancha {
+      inset: 0 auto 0 0;
+      width: 50%;
+      height: auto;
+      clip-path: ellipse(100% 88% at 0 50%);
+    }
   }
 }
 
-@container (min-width: 1360px) {
-  .app {
-    max-width: 1400px;
-    padding: 0 48px 32px;
+@media (orientation: landscape) {
+  @container (min-width: 1400px) {
+    .app {
+      max-width: 1400px;
+      padding: 0 48px 32px;
+    }
   }
 }
 
