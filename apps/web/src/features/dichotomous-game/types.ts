@@ -20,6 +20,18 @@ export interface ChallengeDefinition<C extends string> {
   readonly speciesColumns: number;
   /** Si es `true`, se ofrece como reto extra al ganar el reto anterior. */
   readonly bonus?: boolean;
+  /**
+   * Recorte del objetivo sobre fondo transparente (la marta sobre su tronco).
+   * La maqueta grande lo usa donde la foto quedaría encajonada: la portada,
+   * la oferta del reto extra y la medalla. Sin él se usa la foto.
+   */
+  readonly cutout?: string;
+  /**
+   * Cómo se encuadran las fotos de este reto en la maqueta grande: `cover`
+   * (por defecto) llena el marco; `contain` enseña el animal entero, sin
+   * recortarlo, para fotos de ejemplar sobre fondo blanco.
+   */
+  readonly photoFit?: 'cover' | 'contain';
 }
 
 /** Marca de ejemplo, para que el marcador no aparezca vacío el primer día. */
@@ -64,6 +76,17 @@ export interface GameDefinition<C extends string = string> {
   readonly speciesPhotos?: Readonly<Record<string, string>>;
   /** Duración de la pantalla de carga, en ms. */
   readonly splashDurationMs?: number;
+  /**
+   * `mobile` (por defecto): una columna de móvil en cualquier pantalla.
+   * `adaptive`: igual en móvil, pero con la maqueta propia de tablet y
+   * ordenador a partir de 700 px de ancho.
+   */
+  readonly layout?: 'mobile' | 'adaptive';
+  /**
+   * Un solo dispositivo para muchos jugadores (la tablet de un estand): se
+   * ofrece «Nuevo jugador» para que cada persona tenga su intento puntuable.
+   */
+  readonly sharedDevice?: boolean;
 }
 
 /** Definición sin conocer sus retos: la forma con la que viaja por el router. */

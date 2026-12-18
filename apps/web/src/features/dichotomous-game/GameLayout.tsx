@@ -1,4 +1,5 @@
-import { Outlet, useLoaderData, useMatch } from 'react-router';
+import type { ReactNode } from 'react';
+import { Outlet, useLoaderData, useMatch, useNavigate } from 'react-router';
 import { useOfflineQueue } from '@wkg/leaderboard';
 import { ConfirmDialog } from '@wkg/ui';
 import { GameHeader } from './components/GameHeader';
@@ -8,9 +9,12 @@ import { useChallengeCopy } from './hooks/use-game-copy';
 import { useExitRun } from './hooks/use-exit-run';
 import { useOnceFlag } from './hooks/use-once-flags';
 import { SplashScreen } from './screens/SplashScreen';
-import { gameRoutePatterns } from './routes/paths';
+import { gamePaths, gameRoutePatterns } from './routes/paths';
 import { GameSessionProvider, useGameSession } from './session-context';
 import type { AnyGameDefinition } from './types';
+import { useWideLayout } from './wide/use-wide-layout';
+import { WideFrame, type WideBackdrop } from './wide/WideFrame';
+import dialogs from './wide/WideDialogs.module.css';
 import styles from './GameApp.module.css';
 
 const DEFAULT_SPLASH_MS = 8_200;
@@ -42,6 +46,9 @@ function GameFrame() {
    */
   const playing = !!useMatch(`/:gameSlug/${gameRoutePatterns.play}`);
   const runInPlay = playing ? activeRun : null;
+  const wide = useWideLayout();
+  const screen = useScreen();
+  const navigate = useNavigate();
   useOfflineQueue(); // vacía la cola de marcas en cuanto vuelve la conexión
 
   const activeCopy = useChallengeCopy(t, activeRun?.challenge.id ?? definition.challenges[0]!.id);
@@ -59,36 +66,64 @@ function GameFrame() {
     );
   }
 
-  return (
-    <div className={`${styles.root} ${definition.themeClass}`}>
-      <div className={styles.canvas}>
-        <GameHeader
-          subtitle={runInPlay ? activeCopy.headerSub : t('collab')}
-          languageLabel={t('boardTitle')}
-          showLanguages={!runInPlay}
-          onHome={exitRun.requestExit}
-          homeLabel={t('homeLabel')}
-          onExit={runInPlay ? exitRun.requestExit : undefined}
-          exitLabel={t('exitLabel')}
-          clock={
-            runInPlay
-              ? {
-                  startedAt: runInPlay.finishedMs === null ? runInPlay.startedAt : null,
-                  frozenMs: runInPlay.finishedMs ?? 0,
-                }
-              : undefined
-          }
-        />
-        <Outlet />
-      </div>
+  const clock = runInPlay
+    ? {
+        startedAt: runInPlay.finishedMs === null ? runInPlay.startedAt : null,
+        frozenMs: runInPlay.finishedMs ?? 0,
+      }
+    : undefined;
 
-      <SpeciesPhotoViewer />
+  const frame: ReactNode = wide ? (
+    <WideFrame
+      backdrop={screen.backdrop}
+      subtitle={screen.challengeSub && activeRun ? activeCopy.headerSub : t('collab')}
+      homeLabel={t('homeLabel')}
+      onHome={exitRun.requestExit}
+      clock={clock}
+      onExit={runInPlay ? exitRun.requestExit : undefined}
+      exitLabel={t('exitLabel')}
+      board={
+        screen.home
+          ? {
+              label: t('boardLabel'),
+              onClick: () =>
+                void navigate(gamePaths.board(definition.slug, definition.challenges[0]!.id)),
+            }
+          : undefined
+      }
+      showLanguages={!runInPlay && screen.backdrop !== 'win'}
+      languageLabel={t('boardTitle')}
+    >
+      <Outlet />
+    </WideFrame>
+  ) : (
+    <div className={styles.canvas}>
+      <GameHeader
+        subtitle={runInPlay ? activeCopy.headerSub : t('collab')}
+        languageLabel={t('boardTitle')}
+        showLanguages={!runInPlay}
+        onHome={exitRun.requestExit}
+        homeLabel={t('homeLabel')}
+        onExit={runInPlay ? exitRun.requestExit : undefined}
+        exitLabel={t('exitLabel')}
+        clock={clock}
+      />
+      <Outlet />
+    </div>
+  );
+
+  return (
+    <div className={wide ? definition.themeClass : `${styles.root} ${definition.themeClass}`}>
+      {frame}
+
+      <SpeciesPhotoViewer className={wide ? dialogs.viewer : undefined} />
 
       <ConfirmDialog
         open={exitRun.confirming}
         onConfirm={exitRun.exit}
         onCancel={exitRun.stay}
         tone={exitRun.scored ? 'warning' : 'plain'}
+        className={wide ? dialogs.confirm : undefined}
         copy={{
           title: t('exitTitle'),
           body: exitRun.scored ? t('exitBodyScored') : t('exitBodyFree'),
@@ -109,4 +144,28 @@ function GameFrame() {
       />
     </div>
   );
+}
+
+/**
+ * En qué pantalla está el juego, para que la maqueta grande ponga el fondo y
+ * la cabecera que toca. La pantalla es la URL, igual que la partida.
+ */
+function useScreen(): { backdrop: WideBackdrop; home: boolean; challengeSub: boolean } {
+  const index = useMatch('/:gameSlug');
+  const register = useMatch(`/:gameSlug/${gameRoutePatterns.register}`);
+  const play = useMatch(`/:gameSlug/${gameRoutePatterns.play}`);
+  const result = useMatch(`/:gameSlug/${gameRoutePatterns.result}`);
+  const after = useMatch(`/:gameSlug/${gameRoutePatterns.after}`);
+  const board = useMatch(`/:gameSlug/${gameRoutePatterns.board}`);
+  const boardChallenge = useMatch(`/:gameSlug/${gameRoutePatterns.boardChallenge}`);
+
+  const backdrop: WideBackdrop = result
+    ? 'win'
+    : after
+      ? 'after'
+      : board || boardChallenge
+        ? 'board'
+        : 'plain';
+
+  return { backdrop, home: !!(index || register), challengeSub: !!(play || result) };
 }

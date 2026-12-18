@@ -12,6 +12,20 @@ export function useGameCopy<C extends string>(
   return useMemo(() => createTranslate(definition.i18n, locale), [definition, locale]);
 }
 
+/**
+ * Texto opcional del diccionario: la propia clave si existe, la de reserva si
+ * no. `t()` devuelve la clave tal cual cuando falta, y eso es lo que se
+ * detecta aquí; así un juego puede afinar un texto sin obligar a los demás.
+ */
+export function optionalText<C extends string>(
+  t: Translate<GameCopy<C>>,
+  key: keyof GameCopy<C> & string,
+  fallback: keyof GameCopy<C> & string
+): string {
+  const value = t(key);
+  return value === key ? t(fallback) : value;
+}
+
 /** Textos de un reto concreto, ya resueltos. */
 export interface ChallengeCopy {
   readonly name: string;

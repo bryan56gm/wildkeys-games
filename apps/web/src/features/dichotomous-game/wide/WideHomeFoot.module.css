@@ -1,0 +1,123 @@
+/* Parte baja de la portada grande: jugador, reto extra y pie. */
+/* Tablet compartida: quién juega ahora y cómo dejar paso al siguiente. */
+.jugador {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 14px;
+  font-size: 16px;
+  color: var(--wk-stone-600);
+}
+
+.jugador b {
+  color: var(--wk-green-800);
+}
+
+.jugador button {
+  min-height: 44px;
+  font-size: 15px;
+}
+
+.luego {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: auto;
+  padding: 20px 0;
+  border-top: 1px solid var(--wk-green-150);
+}
+
+.mini {
+  flex: none;
+  width: 150px;
+  height: 92px;
+}
+
+.mini img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.luego > div + div {
+  flex: 1;
+}
+
+.luego b {
+  display: block;
+  font: 700 25px/1.3 var(--wk-font-serif);
+  color: var(--wk-green-800);
+}
+
+.luego small {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 3px;
+  font-size: 17px;
+  color: var(--wk-stone-600);
+}
+
+.luego > button {
+  width: auto;
+  min-height: 50px;
+  font-size: 17px;
+}
+
+.pieh {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.foot {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--wk-muted-ink);
+}
+
+.foot a {
+  color: var(--wk-green-600);
+  text-decoration: underline;
+}
+
+@container (min-width: 1000px) {
+  .jugador {
+    justify-content: flex-start;
+  }
+
+  .luego {
+    margin: 0;
+    padding: 16px 0;
+  }
+
+  .mini {
+    width: 130px;
+    height: 78px;
+  }
+
+  .luego b {
+    font-size: 23px;
+  }
+
+  .luego small {
+    font-size: 16px;
+  }
+
+  .pieh {
+    gap: 20px;
+  }
+
+  .foot {
+    font-size: 12.5px;
+  }
+}
+
+@media (max-height: 780px) and (orientation: landscape) {
+  .luego {
+    padding: 8px 0;
+  }
+}

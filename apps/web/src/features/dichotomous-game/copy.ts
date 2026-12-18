@@ -170,5 +170,65 @@ export type ChallengeCopy<C extends string> = {
   [K in `${C}.${BonusCopyKey}`]?: string;
 };
 
+/**
+ * Textos de la maqueta de tablet y ordenador (`layout: 'adaptive'`) y de la
+ * tablet compartida (`sharedDevice`). Opcionales en el tipo porque un juego
+ * solo de móvil no los usa; `validateGameDefinition()` exige los que tocan.
+ */
+export interface AdaptiveCopy {
+  /** Etiqueta visible del campo de nombre en el registro. */
+  nickLabel?: string;
+  /** Pasa de «¡Felicidades!» a la pantalla de después de ganar. */
+  continueLabel?: string;
+  /** Rótulo grande de la pantalla de victoria. */
+  winHeadline?: string;
+  /** «{name}, vas {n}.º de {total} en la clasificación». */
+  winPositionFmt?: string;
+  /** «sin fallos», en el resumen de la victoria. */
+  noFailsShort?: string;
+  /** Cierre corto de WildKeys tras el último reto. */
+  wkShortBody?: string;
+  /** Tablet compartida: cambiar de jugador en el mismo dispositivo. */
+  newPlayerLabel?: string;
+  newPlayerTitle?: string;
+  newPlayerBody?: string;
+  newPlayerConfirm?: string;
+  /** «Juega: {name}», junto al botón de nuevo jugador. */
+  playingAsFmt?: string;
+}
+
+/** Textos opcionales por reto: los que pide la maqueta grande. */
+export type AdaptiveChallengeCopyKey =
+  /** «Has identificado la variedad «Vista»», bajo «¡Felicidades!». */
+  | 'winShort'
+  /** Descripción breve del objetivo al final del camino correcto. */
+  | 'pathNote'
+  /** Texto del fallo propio del reto («otra especie» en vez de «otra variedad»). */
+  | 'failBody';
+
+export const ADAPTIVE_COMMON_KEYS = [
+  'nickLabel',
+  'continueLabel',
+  'winHeadline',
+  'winPositionFmt',
+  'noFailsShort',
+  'wkShortBody',
+] as const satisfies readonly (keyof AdaptiveCopy)[];
+
+export const SHARED_DEVICE_KEYS = [
+  'newPlayerLabel',
+  'newPlayerTitle',
+  'newPlayerBody',
+  'newPlayerConfirm',
+  'playingAsFmt',
+] as const satisfies readonly (keyof AdaptiveCopy)[];
+
+export const ADAPTIVE_CHALLENGE_KEYS = [
+  'winShort',
+  'pathNote',
+] as const satisfies readonly AdaptiveChallengeCopyKey[];
+
 /** Diccionario completo de un juego. */
-export type GameCopy<C extends string> = CommonCopy & ChallengeCopy<C>;
+export type GameCopy<C extends string> = CommonCopy &
+  AdaptiveCopy &
+  ChallengeCopy<C> & { [K in `${C}.${AdaptiveChallengeCopyKey}`]?: string };

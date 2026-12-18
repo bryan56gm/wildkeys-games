@@ -1,6 +1,6 @@
-import { useId, useState, type FormEvent } from 'react';
+import { useId } from 'react';
 import { Button, Dialog, Kicker, PlayIcon } from '@wkg/ui';
-import { SCORE_LIMITS } from '@wkg/leaderboard';
+import { useNicknameForm } from '../hooks/use-nickname-form';
 import styles from './RegistrationDialog.module.css';
 
 export interface RegistrationCopy {
@@ -35,25 +35,19 @@ export function RegistrationDialog({
   isTaken,
   copy,
 }: RegistrationDialogProps) {
-  const [nickname, setNickname] = useState('');
-  const [error, setError] = useState<string | null>(null);
+  const form = useNicknameForm({
+    isTaken,
+    onConfirm,
+    errorShort: copy.errorShort,
+    errorTaken: copy.errorTaken,
+  });
+  const { nickname, error } = form;
   const inputId = useId();
   const errorId = `${inputId}-error`;
 
-  const handleSubmit = (event: FormEvent) => {
-    event.preventDefault();
-    const value = nickname.trim().replace(/\s+/gu, ' ');
-
-    if (value.length < SCORE_LIMITS.nicknameMinLength) return setError(copy.errorShort);
-    if (isTaken(value)) return setError(copy.errorTaken);
-
-    setError(null);
-    onConfirm(value);
-  };
-
   return (
     <Dialog open={open} onClose={onCancel} label={copy.title} placement="sheet">
-      <form className={styles.form} onSubmit={handleSubmit}>
+      <form className={styles.form} onSubmit={form.submit}>
         <div className={styles.heading}>
           <Kicker tone="brand">{copy.kicker}</Kicker>
           <h2 className={styles.title}>{copy.title}</h2>
@@ -65,12 +59,9 @@ export function RegistrationDialog({
           className={styles.input}
           data-invalid={error ? '' : undefined}
           value={nickname}
-          onChange={(event) => {
-            setNickname(event.target.value);
-            setError(null);
-          }}
+          onChange={(event) => form.change(event.target.value)}
           placeholder={copy.placeholder}
-          maxLength={SCORE_LIMITS.nicknameMaxLength}
+          maxLength={form.maxLength}
           autoComplete="off"
           // Sin foco automático: en móvil el teclado saltaría encima del texto
           // antes de que al jugador le dé tiempo a leer qué se le pide.

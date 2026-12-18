@@ -1,6 +1,7 @@
 import {
   connectLeaderboardClient,
   createLeaderboardService,
+  renewDeviceId,
   resolveDeviceId,
   type LeaderboardService,
 } from '@wkg/leaderboard';
@@ -27,6 +28,7 @@ export function getLeaderboardService(): LeaderboardService {
     config: config ?? undefined,
     store,
     deviceId: resolveDeviceId(store),
+    renewDeviceId: () => renewDeviceId(store),
   });
   return instance;
 }

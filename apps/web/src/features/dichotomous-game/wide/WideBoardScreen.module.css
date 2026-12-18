@@ -1,0 +1,172 @@
+/*
+ * Clasificación de la maqueta grande. La cancha verde la pone `WideFrame`, que
+ * además fija el alto a la pantalla: la lista se desplaza y los botones quedan
+ * siempre a la vista.
+ */
+
+.board {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.der {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  min-height: 0;
+  padding-top: 20px;
+}
+
+.der > [role='status'] {
+  margin-bottom: 10px;
+}
+
+.filas {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 10px 0 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.filas li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 68px;
+  border-bottom: 1px solid var(--wk-line);
+}
+
+/* Tu fila, del cuarto puesto en adelante. */
+.filas li.yo {
+  margin: 0 -14px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border-bottom-color: transparent;
+  background: var(--wk-green-100);
+  box-shadow: inset 0 0 0 2px var(--wk-green-300);
+}
+
+/* La fila propia viene de mucho más abajo que la anterior. */
+.filas li.salto {
+  margin-top: 26px;
+}
+
+.r {
+  width: 44px;
+  font: 700 25px var(--wk-font-serif);
+  color: var(--wk-green-600);
+}
+
+.q {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 21px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.tu {
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--wk-green-600);
+  color: var(--wk-white);
+  font-size: 13px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.f {
+  font-size: 17px;
+  color: var(--wk-stone-600);
+}
+
+.filas .s {
+  font: 700 25px var(--wk-font-mono);
+  color: var(--wk-green-800);
+}
+
+.empty {
+  margin: 0;
+  padding: 26px 0;
+  font: 400 21px/1.5 var(--wk-font-serif);
+  color: var(--wk-stone-600);
+}
+
+.bpie {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 12px;
+  padding: 16px 0 6px;
+  background: var(--wk-stone-50);
+}
+
+.bpie button {
+  flex: 1;
+  min-height: 64px;
+  padding: 0 16px;
+  border-radius: 99px;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+@container (min-width: 1000px) {
+  .board {
+    display: grid;
+    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+    grid-template-rows: minmax(0, 1fr);
+    gap: 0 70px;
+  }
+
+  .der {
+    align-self: center;
+    max-height: 100%;
+    padding: 0 0 0 46px;
+  }
+
+  .filas {
+    flex: 0 1 auto;
+    padding-top: 0;
+  }
+}
+
+@container (min-width: 1000px) and (max-width: 1130px) {
+  .der {
+    align-self: stretch;
+    justify-content: center;
+    padding: 20px 0 0 34px;
+  }
+
+  .filas li {
+    gap: 10px;
+  }
+
+  .q {
+    font-size: 17px;
+  }
+
+  .r {
+    width: 30px;
+  }
+
+  .filas .s {
+    font-size: 21px;
+  }
+
+  .f {
+    font-size: 15px;
+  }
+
+  .bpie button {
+    min-height: 60px;
+    font-size: 17px;
+  }
+}

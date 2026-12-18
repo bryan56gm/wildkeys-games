@@ -11,7 +11,7 @@ import { useGameSession } from '../session-context';
  * objetivo, la de la especie a la que te has equivocado, la del reto extra— se
  * amplía con el mismo gesto y el mismo comportamiento.
  */
-export function SpeciesPhotoViewer() {
+export function SpeciesPhotoViewer({ className }: { className?: string | undefined }) {
   const { definition, t } = useGameSession();
   const { locale } = useLocale();
   const { speciesId, close } = usePhotoViewer();
@@ -39,6 +39,7 @@ export function SpeciesPhotoViewer() {
       zoomInLabel={t('zoomInLabel')}
       zoomOutLabel={t('zoomOutLabel')}
       hint={t('zoomHint')}
+      className={className}
     />
   );
 }

@@ -24,6 +24,13 @@ export interface PendingScore extends ScoreDraft {
   readonly localId: string;
   readonly queuedAt: number;
   readonly attempts: number;
+  /**
+   * Identidad con la que se envió. Hace falta en una tablet compartida: al
+   * cambiar de jugador cambia la identidad, y la marca de quien jugó antes
+   * tiene que subir con la suya, no con la del siguiente. Las marcas
+   * encoladas antes de existir este campo no lo traen.
+   */
+  readonly deviceId?: string;
 }
 
 /** Qué clasificación se pide. */
