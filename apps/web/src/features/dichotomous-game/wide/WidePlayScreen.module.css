@@ -88,49 +88,53 @@
 }
 
 /* Tablet horizontal: objetivo a la izquierda, clave a la derecha. */
-@container (min-width: 1000px) {
-  .play {
-    display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    grid-template-rows: minmax(min-content, 1fr) auto auto;
-    gap: 16px 28px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .play {
+      display: grid;
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      grid-template-rows: minmax(min-content, 1fr) auto auto;
+      gap: 16px 28px;
+    }
 
-  .obj {
-    grid-row: 1 / -1;
-    min-height: 0;
-  }
+    .obj {
+      grid-row: 1 / -1;
+      min-height: 0;
+    }
 
-  .obj .foto img {
-    top: 50%;
-    width: calc(100% - 28px);
-    height: auto;
-    max-height: none;
-    transform: translateY(-50%);
-  }
+    .obj .foto img {
+      top: 50%;
+      width: calc(100% - 28px);
+      height: auto;
+      max-height: none;
+      transform: translateY(-50%);
+    }
 
-  .obj .txt {
-    flex-wrap: wrap;
-    gap: 4px 12px;
-  }
+    .obj .txt {
+      flex-wrap: wrap;
+      gap: 4px 12px;
+    }
 
-  .obj .txt > span {
-    order: 0;
-    width: 100%;
-    margin: 0;
+    .obj .txt > span {
+      order: 0;
+      width: 100%;
+      margin: 0;
+    }
   }
 }
 
 /* Ordenador: tres columnas (objetivo, clave, especies y recorrido). */
-@container (min-width: 1360px) {
-  .play {
-    grid-template-columns: minmax(0, 440px) minmax(0, 1fr) 290px;
-    grid-template-rows: auto 1fr;
-    gap: 20px 32px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1400px) {
+    .play {
+      grid-template-columns: minmax(0, 440px) minmax(0, 1fr) 290px;
+      grid-template-rows: auto 1fr;
+      gap: 20px 32px;
+    }
 
-  .obj {
-    grid-row: 1 / -1;
+    .obj {
+      grid-row: 1 / -1;
+    }
   }
 }
 
@@ -141,5 +145,22 @@
 
   .obj {
     min-height: 180px;
+  }
+}
+
+/* Tablet horizontal alta: lo que sobra va bajo las especies, no a las tarjetas. */
+@media (orientation: landscape) and (min-height: 900px) {
+  @container (min-width: 1000px) and (max-width: 1399px) {
+    .play {
+      grid-template-rows: auto minmax(0, 1fr) auto;
+    }
+  }
+}
+
+/* Tablet vertical alta (iPad Pro 13): la tarjeta del objetivo no crece. */
+@media (orientation: portrait) and (min-height: 1250px) {
+  .obj {
+    flex: none;
+    height: 400px;
   }
 }

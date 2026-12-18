@@ -11,6 +11,9 @@ import '@fontsource/merriweather/700.css';
 import '@wkg/ui/tokens.css';
 import './app/styles/global.css';
 
+// Escucha el aviso de instalación antes de que React monte.
+import './lib/pwa/install-prompt';
+
 import { App } from './app/App';
 
 const container = document.querySelector('#root');

@@ -118,55 +118,59 @@
   white-space: nowrap;
 }
 
-@container (min-width: 1000px) {
-  .board {
-    display: grid;
-    grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
-    grid-template-rows: minmax(0, 1fr);
-    gap: 0 70px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .board {
+      display: grid;
+      grid-template-columns: minmax(0, 47fr) minmax(0, 53fr);
+      grid-template-rows: minmax(0, 1fr);
+      gap: 0 70px;
+    }
 
-  .der {
-    align-self: center;
-    max-height: 100%;
-    padding: 0 0 0 46px;
-  }
+    .der {
+      align-self: center;
+      max-height: 100%;
+      padding: 0 0 0 46px;
+    }
 
-  .filas {
-    flex: 0 1 auto;
-    padding-top: 0;
+    .filas {
+      flex: 0 1 auto;
+      padding-top: 0;
+    }
   }
 }
 
-@container (min-width: 1000px) and (max-width: 1130px) {
-  .der {
-    align-self: stretch;
-    justify-content: center;
-    padding: 20px 0 0 34px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) and (max-width: 1130px) {
+    .der {
+      align-self: stretch;
+      justify-content: center;
+      padding: 20px 0 0 34px;
+    }
 
-  .filas li {
-    gap: 10px;
-  }
+    .filas li {
+      gap: 10px;
+    }
 
-  .q {
-    font-size: 17px;
-  }
+    .q {
+      font-size: 17px;
+    }
 
-  .r {
-    width: 30px;
-  }
+    .r {
+      width: 30px;
+    }
 
-  .filas .s {
-    font-size: 21px;
-  }
+    .filas .s {
+      font-size: 21px;
+    }
 
-  .f {
-    font-size: 15px;
-  }
+    .f {
+      font-size: 15px;
+    }
 
-  .bpie button {
-    min-height: 60px;
-    font-size: 17px;
+    .bpie button {
+      min-height: 60px;
+      font-size: 17px;
+    }
   }
 }

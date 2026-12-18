@@ -2,6 +2,7 @@ import { useNavigate } from 'react-router';
 import { resolveText } from '@wkg/game-engine';
 import { FALLBACK_LOCALE, useLocale } from '@/app/i18n/locale';
 import { useHomeActions } from '../hooks/use-home-actions';
+import { useInstallApp } from '../hooks/use-install-app';
 import { useNicknameTaken } from '../hooks/use-taken-nicknames';
 import { useSpeciesPhoto } from '../hooks/use-species-photo';
 import { gamePaths } from '../routes/paths';
@@ -27,6 +28,7 @@ export function WideHomeRoute({
   const home = useHomeActions();
   const isNicknameTaken = useNicknameTaken(definition);
   const photoOf = useSpeciesPhoto();
+  const installApp = useInstallApp();
   const slug = definition.slug;
 
   const main = home.statusOf(mainChallenge.id);
@@ -71,6 +73,17 @@ export function WideHomeRoute({
                 label: t('playingAsFmt', { name: home.record.nickname }),
                 newPlayer: t('newPlayerLabel'),
                 onNewPlayer,
+              }
+            : undefined
+        }
+        install={
+          definition.sharedDevice && installApp.mode !== 'none'
+            ? {
+                title: t('installTitle'),
+                action: t('installAction'),
+                hint: t('installIosHint'),
+                mode: installApp.mode,
+                onInstall: installApp.install,
               }
             : undefined
         }

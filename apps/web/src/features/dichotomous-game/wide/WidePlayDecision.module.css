@@ -109,74 +109,80 @@
   font-size: 18px;
 }
 
-@container (min-width: 1000px) {
-  .n2,
-  .largo {
-    grid-auto-rows: minmax(0, 1fr);
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .n2,
+    .largo {
+      grid-auto-rows: minmax(0, 1fr);
+    }
 
-  .n2 .opt {
-    padding: 14px 26px;
-  }
+    .n2 .opt {
+      padding: 14px 26px;
+    }
 
-  .n2 .t {
-    font-size: 22px;
-  }
+    .n2 .t {
+      font-size: 22px;
+    }
 
-  .n3 .opt {
-    flex: 1 1 auto;
-    min-height: 0;
-    padding: 9px 22px;
-  }
+    .n3 .opt {
+      flex: 1 1 auto;
+      min-height: 0;
+      padding: 9px 22px;
+    }
 
-  .n3 .t {
-    font-size: 17px;
-  }
+    .n3 .t {
+      font-size: 17px;
+    }
 
-  .largo .t {
-    font-size: 17px;
-    line-height: 1.45;
-  }
-}
-
-@container (min-width: 1000px) and (max-width: 1130px) {
-  .dec h1 {
-    font-size: 26px;
-  }
-
-  .n2 .opt {
-    padding: 8px 20px;
-  }
-
-  .n2 .t {
-    font-size: 18px;
-    line-height: 1.4;
-  }
-
-  .n2.largo .t,
-  .n3 .t {
-    font-size: 15px;
-    line-height: 1.4;
+    .largo .t {
+      font-size: 17px;
+      line-height: 1.45;
+    }
   }
 }
 
-@container (min-width: 1360px) {
-  .dec {
-    grid-row: 1 / -1;
-    grid-column: 2;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) and (max-width: 1130px) {
+    .dec h1 {
+      font-size: 26px;
+    }
 
-  .dec h1 {
-    font-size: 38px;
-  }
+    .n2 .opt {
+      padding: 8px 20px;
+    }
 
-  .n2 .t {
-    font-size: 24px;
-  }
+    .n2 .t {
+      font-size: 18px;
+      line-height: 1.4;
+    }
 
-  .n3 .t,
-  .largo .t {
-    font-size: 19px;
+    .n2.largo .t,
+    .n3 .t {
+      font-size: 15px;
+      line-height: 1.4;
+    }
+  }
+}
+
+@media (orientation: landscape) {
+  @container (min-width: 1400px) {
+    .dec {
+      grid-row: 1 / -1;
+      grid-column: 2;
+    }
+
+    .dec h1 {
+      font-size: 38px;
+    }
+
+    .n2 .t {
+      font-size: 24px;
+    }
+
+    .n3 .t,
+    .largo .t {
+      font-size: 19px;
+    }
   }
 }
 
@@ -198,5 +204,26 @@
   .n3 .opt {
     min-height: 76px;
     padding: 10px 20px;
+  }
+}
+
+/* Tablet horizontal alta (iPad Pro 13): tarjetas con tope, sin estirarse. */
+@media (orientation: landscape) and (min-height: 900px) {
+  @container (min-width: 1000px) and (max-width: 1399px) {
+    .opts {
+      flex: none;
+    }
+
+    .n2,
+    .largo {
+      grid-auto-rows: minmax(0, 190px);
+    }
+  }
+}
+
+/* Tablet vertical alta: las respuestas tampoco se estiran. */
+@media (orientation: portrait) and (min-height: 1250px) {
+  .opts {
+    flex: none;
   }
 }

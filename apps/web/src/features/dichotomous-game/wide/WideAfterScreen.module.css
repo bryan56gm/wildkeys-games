@@ -161,63 +161,67 @@
   gap: 10px;
 }
 
-@container (min-width: 1000px) {
-  .desp {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 0 110px;
-    align-items: center;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1000px) {
+    .desp {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 0 110px;
+      align-items: center;
+    }
 
-  .desp h1 {
-    font-size: 35px;
-  }
+    .desp h1 {
+      font-size: 35px;
+    }
 
-  .ruta li {
-    font-size: 19px;
-  }
+    .ruta li {
+      font-size: 19px;
+    }
 
-  .prox {
-    display: block;
-    margin: 0;
-    padding: 0 0 0 20px;
-    background: none;
-    clip-path: none;
-  }
+    .prox {
+      display: block;
+      margin: 0;
+      padding: 0 0 0 20px;
+      background: none;
+      clip-path: none;
+    }
 
-  .gr {
-    height: 230px;
-    margin-bottom: 18px;
-  }
+    .gr {
+      height: 230px;
+      margin-bottom: 18px;
+    }
 
-  .prox h2 {
-    font-size: 32px;
-  }
+    .prox h2 {
+      font-size: 32px;
+    }
 
-  .btn {
-    margin: 24px 0 10px;
-  }
+    .btn {
+      margin: 24px 0 10px;
+    }
 
-  .links {
-    justify-content: flex-start;
+    .links {
+      justify-content: flex-start;
+    }
   }
 }
 
-@container (min-width: 1360px) {
-  .desp h1 {
-    font-size: 42px;
-  }
+@media (orientation: landscape) {
+  @container (min-width: 1400px) {
+    .desp h1 {
+      font-size: 42px;
+    }
 
-  .prox h2 {
-    font-size: 38px;
-  }
+    .prox h2 {
+      font-size: 38px;
+    }
 
-  .ruta li {
-    font-size: 22px;
-  }
+    .ruta li {
+      font-size: 22px;
+    }
 
-  .gr {
-    height: 290px;
+    .gr {
+      height: 290px;
+    }
   }
 }
 
