@@ -113,15 +113,21 @@
   @container (min-width: 1000px) {
     .n2,
     .largo {
-      grid-auto-rows: minmax(0, 1fr);
+      grid-auto-rows: auto;
+    }
+
+    /* Tarjetas compactas como en la maqueta: lo que sobra va abajo. */
+    .opts {
+      flex: none;
     }
 
     .n2 .opt {
+      min-height: 96px;
       padding: 14px 26px;
     }
 
     .n2 .t {
-      font-size: 22px;
+      font-size: 20px;
     }
 
     .n3 .opt {
@@ -163,29 +169,6 @@
     }
   }
 }
-
-@media (orientation: landscape) {
-  @container (min-width: 1400px) {
-    .dec {
-      grid-row: 1 / -1;
-      grid-column: 2;
-    }
-
-    .dec h1 {
-      font-size: 38px;
-    }
-
-    .n2 .t {
-      font-size: 24px;
-    }
-
-    .n3 .t,
-    .largo .t {
-      font-size: 19px;
-    }
-  }
-}
-
 @media (max-height: 780px) and (orientation: landscape) {
   .dec h1 {
     font-size: 26px;
@@ -206,21 +189,6 @@
     padding: 10px 20px;
   }
 }
-
-/* Tablet horizontal alta (iPad Pro 13): tarjetas con tope, sin estirarse. */
-@media (orientation: landscape) and (min-height: 900px) {
-  @container (min-width: 1000px) and (max-width: 1399px) {
-    .opts {
-      flex: none;
-    }
-
-    .n2,
-    .largo {
-      grid-auto-rows: minmax(0, 190px);
-    }
-  }
-}
-
 /* Tablet vertical alta: las respuestas tampoco se estiran. */
 @media (orientation: portrait) and (min-height: 1250px) {
   .opts {

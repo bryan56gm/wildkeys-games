@@ -105,20 +105,16 @@ export function WidePlayScreen({
       </section>
 
       <section className={side.traza}>
-        {trail.length > 0 ? (
-          <>
-            <span className={`${base.kick} ${base.gris}`}>{copy.trailTitle}</span>
-            <ol aria-label={copy.trailTitle}>
-              {trail.map((step, index) => (
-                <li key={`${step.nodeId}-${index}`}>{step.tag}</li>
-              ))}
-            </ol>
-            <button type="button" className={side.des} onClick={onUndo}>
-              <Undo />
-              {copy.undo}
-            </button>
-          </>
-        ) : null}
+        <span className={`${base.kick} ${base.gris}`}>{copy.trailTitle}</span>
+        <ol aria-label={copy.trailTitle}>
+          {trail.map((step, index) => (
+            <li key={`${step.nodeId}-${index}`}>{step.tag}</li>
+          ))}
+        </ol>
+        <button type="button" className={side.des} onClick={onUndo} disabled={trail.length === 0}>
+          <Undo />
+          {copy.undo}
+        </button>
       </section>
     </main>
   );

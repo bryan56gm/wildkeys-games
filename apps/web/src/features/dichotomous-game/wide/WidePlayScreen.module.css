@@ -93,7 +93,7 @@
     .play {
       display: grid;
       grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-      grid-template-rows: minmax(min-content, 1fr) auto auto;
+      grid-template-rows: auto auto minmax(0, 1fr);
       gap: 16px 28px;
     }
 
@@ -122,22 +122,6 @@
     }
   }
 }
-
-/* Ordenador: tres columnas (objetivo, clave, especies y recorrido). */
-@media (orientation: landscape) {
-  @container (min-width: 1400px) {
-    .play {
-      grid-template-columns: minmax(0, 440px) minmax(0, 1fr) 290px;
-      grid-template-rows: auto 1fr;
-      gap: 20px 32px;
-    }
-
-    .obj {
-      grid-row: 1 / -1;
-    }
-  }
-}
-
 @media (max-height: 1080px) and (min-width: 700px) and (orientation: portrait) {
   .play {
     gap: 14px;
@@ -147,16 +131,6 @@
     min-height: 180px;
   }
 }
-
-/* Tablet horizontal alta: lo que sobra va bajo las especies, no a las tarjetas. */
-@media (orientation: landscape) and (min-height: 900px) {
-  @container (min-width: 1000px) and (max-width: 1399px) {
-    .play {
-      grid-template-rows: auto minmax(0, 1fr) auto;
-    }
-  }
-}
-
 /* Tablet vertical alta (iPad Pro 13): la tarjeta del objetivo no crece. */
 @media (orientation: portrait) and (min-height: 1250px) {
   .obj {

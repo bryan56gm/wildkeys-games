@@ -102,6 +102,11 @@
       min-height: 166px;
     }
 
+    /* El recorrido y «Deshacer paso» siempre abajo, aunque sobre altura. */
+    .traza {
+      align-self: end;
+    }
+
     .sps li {
       min-height: 40px;
     }
@@ -118,48 +123,7 @@
   }
 }
 
-@media (orientation: landscape) {
-  @container (min-width: 1400px) {
-    .esp {
-      grid-row: 1;
-      grid-column: 3;
-      min-height: 0;
-    }
-
-    .esp .cab > span {
-      font-size: 12px;
-      letter-spacing: 0.06em;
-    }
-
-    .traza {
-      grid-row: 2;
-      grid-column: 3;
-      flex-wrap: wrap;
-      align-self: start;
-    }
-
-    .traza > span {
-      width: 100%;
-    }
-
-    .traza ol {
-      flex: none;
-      width: 100%;
-    }
-
-    .sps,
-    .s16 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .sps li {
-      min-height: 44px;
-      font-size: 15px;
-    }
-
-    .s16 li {
-      min-height: 44px;
-      font-size: 15px;
-    }
-  }
+.des:disabled {
+  opacity: 0.45;
+  cursor: default;
 }
