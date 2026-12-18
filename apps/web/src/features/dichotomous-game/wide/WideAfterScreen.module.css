@@ -129,6 +129,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
+  color: var(--wk-green-500);
+}
+
+/* La mariposa llena el hueco de la ilustración, como la marta. */
+.logo svg {
+  width: 100%;
+  height: 100%;
 }
 
 .prox p {

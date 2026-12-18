@@ -41,7 +41,7 @@
   object-fit: contain;
 }
 
-.luego > div {
+.luego > div + div {
   flex: 1;
 }
 

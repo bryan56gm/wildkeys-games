@@ -83,10 +83,11 @@
   margin: 28px auto 0;
 }
 
+/* La maqueta dibuja este botón a 19 px en todos los cortes (su regla
+   general de botón pesa más que las de tamaño). */
 .ya > button {
   min-height: 76px;
   border-radius: 99px;
-  font-size: 24px;
 }
 
 .ya svg {
@@ -161,7 +162,6 @@
 
   .ya > button {
     min-height: 82px;
-    font-size: 26px;
   }
 
   .disco {

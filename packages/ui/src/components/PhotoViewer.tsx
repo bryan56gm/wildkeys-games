@@ -19,6 +19,8 @@ export interface PhotoViewerProps {
   zoomOutLabel: string;
   /** Pista de uso al pie. */
   hint?: string;
+  /** Clase extra del diálogo, para que una maqueta mayor cambie su tamaño. */
+  className?: string | undefined;
 }
 
 /**
@@ -43,6 +45,7 @@ export function PhotoViewer({
   zoomInLabel,
   zoomOutLabel,
   hint,
+  className,
 }: PhotoViewerProps) {
   const { attachFrame, attachContent, zoomed, zoomBy, reset } = usePinchZoom();
 
@@ -65,7 +68,13 @@ export function PhotoViewer({
   }, [open, reset, zoomBy]);
 
   return (
-    <Dialog open={open} onClose={onClose} label={name} placement="full" className={styles.viewer}>
+    <Dialog
+      open={open}
+      onClose={onClose}
+      label={name}
+      placement="full"
+      className={className ? `${styles.viewer} ${className}` : styles.viewer}
+    >
       <header className={styles.head}>
         <div className={styles.names}>
           <span className={styles.name}>{name}</span>

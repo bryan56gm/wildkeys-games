@@ -1,6 +1,6 @@
 import { Navigate, useParams } from 'react-router';
 import { compileKey, resolvedTrail, resolveText, targetSpecies } from '@wkg/game-engine';
-import { useOfflineQueue } from '@wkg/leaderboard';
+import { useLeaderboardService, useOfflineQueue } from '@wkg/leaderboard';
 import { FALLBACK_LOCALE, useLocale } from '@/app/i18n/locale';
 import { optionalText, useBonusCopy } from '../hooks/use-game-copy';
 import { useResultActions } from '../hooks/use-result-actions';
@@ -22,6 +22,7 @@ export function AfterRoute() {
   const wide = useWideLayout();
   const photoOf = useSpeciesPhoto();
   const queue = useOfflineQueue();
+  const service = useLeaderboardService();
   const actions = useResultActions(challengeId);
   const bonusCopy = useBonusCopy(t, actions.bonus?.id ?? challengeId);
   const slug = definition.slug;
@@ -39,7 +40,10 @@ export function AfterRoute() {
 
   const notices = [
     result.beatenBest ? `${t('newBestTitle')} ${t('newBestBody')}` : null,
-    queue.pending.some((item) => item.gameSlug === slug) ? t('boardPending') : null,
+    // Solo con base de datos: en modo local no hay envío que esperar.
+    service.enabled && queue.pending.some((item) => item.gameSlug === slug)
+      ? t('boardPending')
+      : null,
   ].filter((notice): notice is string => !!notice);
 
   const bonus = actions.bonus;

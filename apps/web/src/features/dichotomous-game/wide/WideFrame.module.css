@@ -21,7 +21,8 @@
   font-family: var(--wk-sans);
 }
 
-.wk :is(h1, h2, h3, p, ol, ul) {
+/* Sin especificidad: cualquier regla de pantalla manda sobre este reinicio. */
+:where(.wk) :where(h1, h2, h3, p, ol, ul) {
   margin: 0;
   padding: 0;
   list-style: none;

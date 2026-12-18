@@ -83,7 +83,11 @@ export function WideWinScreen({
       </div>
 
       <div className={styles.sigue}>
-        <button type="button" className={`${base.btn} ${base.oro}`} onClick={onContinue}>
+        <button
+          type="button"
+          className={`${base.btn} ${base.oro} ${styles.cta}`}
+          onClick={onContinue}
+        >
           {copy.continueLabel}
           <Chevron />
         </button>

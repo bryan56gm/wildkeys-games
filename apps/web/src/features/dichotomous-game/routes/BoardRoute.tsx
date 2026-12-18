@@ -1,6 +1,6 @@
 import { useMemo } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router';
-import { useLeaderboard, useOfflineQueue } from '@wkg/leaderboard';
+import { useLeaderboard, useLeaderboardService, useOfflineQueue } from '@wkg/leaderboard';
 import { formatClock } from '@/lib/format/time';
 import { rankedRows, visibleRows } from '../board-rows';
 import { BoardScreen } from '../screens/BoardScreen';
@@ -26,6 +26,7 @@ export function BoardRoute() {
   const wide = useWideLayout();
   const rowLimit = wide ? MAX_ROWS_WIDE : MAX_ROWS;
   const queue = useOfflineQueue();
+  const service = useLeaderboardService();
   const slug = definition.slug;
 
   const active = definition.challenges.find((c) => c.id === challengeId)?.id ?? mainChallenge.id;
@@ -65,14 +66,16 @@ export function BoardRoute() {
           demoTag: t('demoTag'),
           tabsLabel: t('boardTitle'),
           retry: t('retryUploadLabel'),
-          notice: notice(),
+          // Sin base de datos no hay nada que enviar ni conexión que esperar:
+          // el aviso solo confundiría en la tablet del evento.
+          notice: service.enabled ? notice() : null,
           continueLabel: t('continueLabel'),
         }}
         tabs={tabs}
         activeTab={active}
         onTabChange={onTabChange}
         rows={board.rows}
-        onRetry={hasPending ? queue.sync : undefined}
+        onRetry={hasPending && service.enabled ? queue.sync : undefined}
         retrying={queue.syncing}
         mineIsFarBelow={board.mineIsFarBelow}
         failsLabel={failsLabel}

@@ -14,6 +14,7 @@ import { GameSessionProvider, useGameSession } from './session-context';
 import type { AnyGameDefinition } from './types';
 import { useWideLayout } from './wide/use-wide-layout';
 import { WideFrame, type WideBackdrop } from './wide/WideFrame';
+import dialogs from './wide/WideDialogs.module.css';
 import styles from './GameApp.module.css';
 
 const DEFAULT_SPLASH_MS = 8_200;
@@ -115,13 +116,14 @@ function GameFrame() {
     <div className={wide ? definition.themeClass : `${styles.root} ${definition.themeClass}`}>
       {frame}
 
-      <SpeciesPhotoViewer />
+      <SpeciesPhotoViewer className={wide ? dialogs.viewer : undefined} />
 
       <ConfirmDialog
         open={exitRun.confirming}
         onConfirm={exitRun.exit}
         onCancel={exitRun.stay}
         tone={exitRun.scored ? 'warning' : 'plain'}
+        className={wide ? dialogs.confirm : undefined}
         copy={{
           title: t('exitTitle'),
           body: exitRun.scored ? t('exitBodyScored') : t('exitBodyFree'),

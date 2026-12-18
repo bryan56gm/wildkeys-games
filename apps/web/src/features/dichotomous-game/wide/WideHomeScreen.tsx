@@ -52,7 +52,7 @@ export function WideHomeScreen({
   onStart,
 }: WideHomeScreenProps) {
   return (
-    <main className={`${styles.home} wk-anim-rise`}>
+    <main className={styles.home}>
       <div className={styles.hfoto}>
         <div className={`${base.sang} ${styles.disco}`}>
           {heroSrc ? <img src={heroSrc} alt={heroAlt} /> : null}
@@ -66,7 +66,7 @@ export function WideHomeScreen({
         </div>
       </div>
 
-      <section className={styles.intro}>
+      <section className={`${styles.intro} wk-anim-rise`}>
         <h1>
           <RichText text={copy.title} />
         </h1>

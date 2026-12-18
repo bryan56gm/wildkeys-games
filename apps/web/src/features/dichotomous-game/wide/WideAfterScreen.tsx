@@ -49,9 +49,9 @@ export function WideAfterScreen({
     <main className={styles.desp}>
       <section>
         {notices.map((notice) => (
-          <p key={notice} className={`${base.notice} ${styles.notice}`}>
+          <div key={notice} className={`${base.notice} ${styles.notice}`} role="status">
             {notice}
-          </p>
+          </div>
         ))}
         <h1>{copy.pathTitle}</h1>
         <ol className={`${styles.ruta} ${steps.length > 5 ? styles.larga : ''}`}>

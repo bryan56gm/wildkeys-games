@@ -16,13 +16,22 @@ export interface WideFailScreenProps extends Pick<FailScreenProps, 'copy' | 'onR
   target: Specimen & { kicker: string };
   /** Fotos de ejemplar sobre blanco: marco 8:5 y animal entero. */
   wholeAnimal: boolean;
+  /** Paso al que se vuelve, para el rótulo «Vuelves al paso 2». */
+  stepLabel: string;
 }
 
 /**
  * Rama equivocada en tablet y ordenador: a dónde has llegado frente a lo que
  * buscabas, una foto junto a la otra, y a qué paso se vuelve.
  */
-export function WideFailScreen({ copy, wrong, target, wholeAnimal, onRetry }: WideFailScreenProps) {
+export function WideFailScreen({
+  copy,
+  wrong,
+  target,
+  wholeAnimal,
+  stepLabel,
+  onRetry,
+}: WideFailScreenProps) {
   return (
     <main className={`${styles.fail} wk-anim-shake`}>
       <section className={styles.mal}>
@@ -32,7 +41,7 @@ export function WideFailScreen({ copy, wrong, target, wholeAnimal, onRetry }: Wi
         <h1>{copy.title}</h1>
         <p>{copy.body}</p>
         <div className={`${base.card} ${styles.vuelta}`}>
-          <span className={`${base.kick} ${base.gris}`}>{copy.backToStep}</span>
+          <span className={`${base.kick} ${base.gris}`}>{`${copy.backToStep} ${stepLabel}`}</span>
           {copy.resumeNote}
         </div>
         <button type="button" className={base.btn} onClick={onRetry}>

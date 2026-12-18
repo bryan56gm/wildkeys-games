@@ -118,6 +118,7 @@ export function PlayRoute() {
         <WideFailScreen
           copy={failCopy}
           wholeAnimal={challenge.photoFit === 'contain'}
+          stepLabel={currentStepLabel(compiled, state)}
           wrong={{
             name: wrongName,
             scientificName: wrong.scientificName,

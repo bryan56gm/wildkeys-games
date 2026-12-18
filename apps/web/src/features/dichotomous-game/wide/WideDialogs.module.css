@@ -119,3 +119,51 @@
     align-self: end;
   }
 }
+
+/* «¿Salir de la partida?»: tarjeta ancha, texto a la izquierda y los dos
+   botones en fila (la salida a la izquierda, seguir jugando a la derecha). */
+.confirm.confirm > div {
+  gap: 18px;
+  align-items: stretch;
+  max-width: 620px;
+  padding: 34px;
+  border-radius: 26px;
+  text-align: left;
+}
+
+/* El distintivo de aviso no está en la maqueta. */
+.confirm.confirm > div > span:first-child {
+  display: none;
+}
+
+.confirm h2 {
+  margin: 6px 0 0;
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+.confirm p {
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.confirm.confirm > div > div:last-child {
+  flex-direction: row;
+}
+
+.confirm.confirm > div > div:last-child > button {
+  flex: 1;
+}
+
+/* Foto ampliada: casi toda la pantalla, hasta 1200 px de ancho. */
+.viewer.viewer > div {
+  max-width: 1200px;
+  height: calc(100vh - 48px);
+  height: calc(100dvh - 48px);
+  margin: auto;
+}
+
+.confirm.confirm > div > div:last-child > button {
+  min-height: 56px;
+  font-size: 17px;
+}

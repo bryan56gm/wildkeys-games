@@ -20,6 +20,10 @@
   padding-top: 20px;
 }
 
+.der > [role='status'] {
+  margin-bottom: 10px;
+}
+
 .filas {
   flex: 1;
   min-height: 0;

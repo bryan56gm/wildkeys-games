@@ -42,7 +42,9 @@ export function WidePlayScreen({
   return (
     <main className={styles.play}>
       <section className={styles.obj}>
-        <div className={`${base.foto} ${wholeAnimal ? base.ent : ''} ${styles.foto}`}>
+        <div
+          className={`${base.foto} ${wholeAnimal ? `${base.ent} ${styles.ent}` : ''} ${styles.foto}`}
+        >
           {target.photo.src ? <img src={target.photo.src} alt={target.name} /> : null}
           <button type="button" className={styles.amp} onClick={onZoom}>
             <Zoom />
