@@ -1,5 +1,6 @@
 import { compileKey } from '@wkg/game-engine';
 import { localesOf } from '@wkg/i18n';
+import { ADAPTIVE_CHALLENGE_KEYS, ADAPTIVE_COMMON_KEYS, SHARED_DEVICE_KEYS } from './copy';
 import type { GameDefinition } from './types';
 
 /**
@@ -29,15 +30,26 @@ export function validateGameDefinition(definition: GameDefinition<string>): stri
 
     if (challenge.speciesColumns < 1)
       issues.push(`"${challenge.id}" declara ${challenge.speciesColumns} columnas.`);
-    if (challenge.bonus) issues.push(...missingBonusCopy(definition, challenge.id));
+    if (challenge.bonus)
+      issues.push(...missingCopy(definition, prefixed(challenge.id, BONUS_KEYS)));
+    if (definition.layout === 'adaptive')
+      issues.push(...missingCopy(definition, prefixed(challenge.id, ADAPTIVE_CHALLENGE_KEYS)));
   }
+
+  if (definition.layout === 'adaptive')
+    issues.push(...missingCopy(definition, ADAPTIVE_COMMON_KEYS));
+  if (definition.sharedDevice) issues.push(...missingCopy(definition, SHARED_DEVICE_KEYS));
 
   return issues;
 }
 
 const BONUS_KEYS = ['bonusKicker', 'bonusTitle', 'bonusSub', 'bonusCta'] as const;
 
-function missingBonusCopy(definition: GameDefinition<string>, challengeId: string): string[] {
+function prefixed(challengeId: string, keys: readonly string[]): string[] {
+  return keys.map((key) => `${challengeId}.${key}`);
+}
+
+function missingCopy(definition: GameDefinition<string>, keys: readonly string[]): string[] {
   const issues: string[] = [];
 
   for (const locale of localesOf(definition.i18n)) {
@@ -45,9 +57,9 @@ function missingBonusCopy(definition: GameDefinition<string>, challengeId: strin
     // generado con plantillas no lo expresa como índice, de ahí la lectura.
     const dictionary = definition.i18n.dictionaries[locale] as unknown as
       Readonly<Record<string, string>> | undefined;
-    for (const key of BONUS_KEYS) {
-      if (!dictionary?.[`${challengeId}.${key}`]) {
-        issues.push(`Falta el texto "${challengeId}.${key}" en el idioma "${locale}".`);
+    for (const key of keys) {
+      if (!dictionary?.[key]) {
+        issues.push(`Falta el texto "${key}" en el idioma "${locale}".`);
       }
     }
   }

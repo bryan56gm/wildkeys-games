@@ -37,6 +37,8 @@ export interface HomeScreenProps {
   challenges: readonly ReactNode[];
   /** Jugador ya registrado en este dispositivo, con su nota de estado. */
   player: { nickname: string; note: string } | null;
+  /** Tablet compartida: deja paso a la siguiente persona. */
+  newPlayer?: { label: string; onClick(): void } | undefined;
   /** Enlace a wildkeys.io, la plataforma de la que sale el juego. */
   wildkeysHref: string;
   onBoard(): void;
@@ -48,6 +50,7 @@ export function HomeScreen({
   sponsor,
   challenges,
   player,
+  newPlayer,
   wildkeysHref,
   onBoard,
 }: HomeScreenProps) {
@@ -98,6 +101,11 @@ export function HomeScreen({
               <span className={styles.playerName}>{player.nickname}</span>
               <span className={styles.playerNote}>{player.note}</span>
             </div>
+            {newPlayer ? (
+              <Button variant="neutral" size="sm" block={false} onClick={newPlayer.onClick}>
+                {newPlayer.label}
+              </Button>
+            ) : null}
           </Card>
         ) : null}
 

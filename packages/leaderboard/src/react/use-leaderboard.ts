@@ -77,7 +77,11 @@ export function useLeaderboard(query: LeaderboardQuery): UseLeaderboardResult {
 
   return {
     entries: withRanks(
-      mergeWithPending(entries, pendingFor(service.pending(), gameSlug, challenge))
+      mergeWithPending(
+        entries,
+        pendingFor(service.pending(), gameSlug, challenge),
+        service.deviceId
+      )
     ),
     source,
     fetchedAt,

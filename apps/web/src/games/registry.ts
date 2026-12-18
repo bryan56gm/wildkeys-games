@@ -40,6 +40,16 @@ export const GAMES: readonly GameRegistryEntry[] = [
     },
     load: async () => registerGame((await import('./lovilot')).lovilotGame),
   },
+  {
+    slug: 'raimat',
+    title: 'WildKeys × Raimat Natura',
+    tagline: {
+      ca: 'Identifica el llúpol Vista amb una clau dicotòmica.',
+      es: 'Identifica el lúpulo Vista con una clave dicotómica.',
+      en: 'Identify Vista hops with a dichotomous key.',
+    },
+    load: async () => registerGame((await import('./raimat')).raimatGame),
+  },
 ];
 
 export function findGame(slug: string | undefined): GameRegistryEntry | undefined {

@@ -1,8 +1,9 @@
 import { createBrowserRouter } from 'react-router';
 import { GameLayout } from '@/features/dichotomous-game/GameLayout';
 import { BoardRoute } from '@/features/dichotomous-game/routes/BoardRoute';
-import { HomeRoute } from '@/features/dichotomous-game/routes/HomeRoute';
+import { HomeEntry } from '@/features/dichotomous-game/routes/HomeEntry';
 import { PlayRoute } from '@/features/dichotomous-game/routes/PlayRoute';
+import { AfterRoute } from '@/features/dichotomous-game/routes/AfterRoute';
 import { ResultRoute } from '@/features/dichotomous-game/routes/ResultRoute';
 import { gameRoutePatterns } from '@/features/dichotomous-game/routes/paths';
 import { gameLoader, GameRouteFallback } from './routes/GameRoute';
@@ -32,10 +33,11 @@ export const router = createBrowserRouter([
     HydrateFallback: GameRouteFallback,
     errorElement: <RouteError />,
     children: [
-      { index: true, element: <HomeRoute /> },
-      { path: gameRoutePatterns.register, element: <HomeRoute registering /> },
+      { index: true, element: <HomeEntry /> },
+      { path: gameRoutePatterns.register, element: <HomeEntry registering /> },
       { path: gameRoutePatterns.play, element: <PlayRoute /> },
       { path: gameRoutePatterns.result, element: <ResultRoute /> },
+      { path: gameRoutePatterns.after, element: <AfterRoute /> },
       { path: gameRoutePatterns.board, element: <BoardRoute /> },
       { path: gameRoutePatterns.boardChallenge, element: <BoardRoute /> },
     ],

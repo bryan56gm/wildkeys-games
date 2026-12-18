@@ -1,0 +1,173 @@
+/* Podio de la clasificación grande: título, pestañas y los tres primeros. */
+.podio {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  height: 580px;
+  color: var(--wk-white);
+}
+
+.podio h1 {
+  margin: 0 0 16px;
+  font: 700 45px/1.2 var(--wk-font-serif);
+}
+
+.tabs {
+  display: flex;
+  gap: 26px;
+}
+
+.tabs button {
+  min-height: 54px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 4px solid transparent;
+  background: none;
+  color: var(--wk-green-150);
+  font: inherit;
+  font-size: 21px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.tabs button[aria-pressed='true'] {
+  border-color: var(--wk-amber-400);
+  color: var(--wk-white);
+}
+
+.esc {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  align-items: end;
+  width: 100%;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.pu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  text-align: center;
+}
+
+.n {
+  max-width: 100%;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--wk-white);
+  overflow-wrap: anywhere;
+}
+
+.pu .s {
+  margin: 4px 0 12px;
+  font: 700 29px var(--wk-font-mono);
+  color: var(--wk-green-100);
+}
+
+.blo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  width: 100%;
+  padding-top: 12px;
+  border-radius: 14px 14px 0 0;
+  background: var(--wk-green-400);
+  color: var(--wk-green-900);
+  font: 700 50px var(--wk-font-serif);
+}
+
+.p1 {
+  order: 2;
+}
+
+.p2 {
+  order: 1;
+}
+
+.p3 {
+  order: 3;
+}
+
+.p1 .blo {
+  height: 230px;
+  background: var(--wk-amber-400);
+  font-size: 70px;
+}
+
+.p2 .blo {
+  height: 160px;
+}
+
+.p3 .blo {
+  height: 112px;
+}
+
+.tuPodio {
+  margin-bottom: 6px;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: var(--wk-white);
+  color: var(--wk-green-800);
+  font-size: 14px;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+@container (min-width: 1000px) {
+  .podio {
+    height: auto;
+    min-height: 520px;
+    max-width: 430px;
+    margin-bottom: -28px;
+  }
+
+  .podio h1 {
+    font-size: 42px;
+  }
+
+  .p1 .blo {
+    height: 270px;
+  }
+
+  .p2 .blo {
+    height: 195px;
+  }
+
+  .p3 .blo {
+    height: 135px;
+  }
+}
+
+@container (min-width: 1000px) and (max-width: 1130px) {
+  .podio {
+    min-height: 0;
+    max-width: 370px;
+  }
+}
+
+@container (min-width: 1360px) {
+  .podio {
+    max-width: 470px;
+  }
+
+  .podio h1 {
+    font-size: 50px;
+  }
+
+  .p1 .blo {
+    height: 320px;
+  }
+
+  .p2 .blo {
+    height: 230px;
+  }
+
+  .p3 .blo {
+    height: 160px;
+  }
+}

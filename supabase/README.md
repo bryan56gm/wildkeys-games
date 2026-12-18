@@ -12,6 +12,7 @@ conexión.
 | Fichero                                          | Qué es                                                                                  |
 | ------------------------------------------------ | --------------------------------------------------------------------------------------- |
 | `migrations/20260906120000_init_leaderboard.sql` | Tablas `games` y `scores`, CHECK, RLS, índices, Realtime y el alta del juego `lovilot`. |
+| `migrations/20261218120000_add_raimat_game.sql`  | Alta del juego `raimat`.                                                                |
 
 ## Aplicar el esquema
 

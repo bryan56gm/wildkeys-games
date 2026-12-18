@@ -1,15 +1,16 @@
-import { Navigate, useNavigate, useParams } from 'react-router';
+import { Navigate, useParams } from 'react-router';
 import { compileKey, resolvedTrail, resolveText, targetSpecies } from '@wkg/game-engine';
-import { useLeaderboard } from '@wkg/leaderboard';
 import { FALLBACK_LOCALE, useLocale } from '@/app/i18n/locale';
 import { formatClock } from '@/lib/format/time';
-import { rankedRows } from '../board-rows';
 import { BonusOffer } from '../components/BonusOffer';
-import { useBonusCopy, useChallengeCopy } from '../hooks/use-game-copy';
+import { optionalText, useBonusCopy, useChallengeCopy } from '../hooks/use-game-copy';
 import { usePhotoViewer } from '../hooks/use-photo-viewer';
+import { useResultActions } from '../hooks/use-result-actions';
 import { useSpeciesPhoto } from '../hooks/use-species-photo';
 import { WinScreen } from '../screens/WinScreen';
 import { useGameSession } from '../session-context';
+import { useWideLayout } from '../wide/use-wide-layout';
+import { WideWinScreen } from '../wide/WideWinScreen';
 import { gamePaths } from './paths';
 
 /**
@@ -25,7 +26,7 @@ export function ResultRoute() {
   const { challengeId = '' } = useParams();
   const { definition, t, player, results, challengeById } = useGameSession();
   const { locale } = useLocale();
-  const navigate = useNavigate();
+  const wide = useWideLayout();
   const photoOf = useSpeciesPhoto();
   const viewer = usePhotoViewer();
   const slug = definition.slug;
@@ -33,15 +34,49 @@ export function ResultRoute() {
   const challenge = challengeById(challengeId);
   const result = results.resultOf(challengeId);
   const copy = useChallengeCopy(t, challengeId || definition.challenges[0]!.id);
-  const bonus = nextBonus();
+  const actions = useResultActions(challengeId);
+  const bonus = actions.bonus;
   const bonusCopy = useBonusCopy(t, bonus?.id ?? challengeId);
-
-  const { entries } = useLeaderboard({ gameSlug: slug, challenge: challengeId, limit: 100 });
 
   if (!challenge || !result) return <Navigate to={gamePaths.home(slug)} replace />;
 
   const compiled = compileKey(challenge.key);
   const target = targetSpecies(compiled);
+
+  if (wide) {
+    const rank = actions.rank(result.scored);
+    const nickname = player.player?.nickname;
+    const [before = '', after = ''] = t('winPositionFmt', {
+      n: rank?.n ?? 0,
+      total: rank?.total ?? 0,
+    }).split('{name}');
+    const fails =
+      result.fails === 0
+        ? t('noFailsShort')
+        : result.fails === 1
+          ? t('failsOneShort')
+          : t('failsShortFmt', { n: result.fails });
+
+    return (
+      <WideWinScreen
+        copy={{
+          headline: t('winHeadline'),
+          subtitle: optionalText(t, `${challengeId}.winShort`, `${challengeId}.winTitle`),
+          position: rank && nickname ? { before, name: nickname, after } : null,
+          summary: `${t('stepsFmt', { n: result.trail.length })}, ${fails}`,
+          continueLabel: t('continueLabel'),
+          boardLabel: t('boardLabel'),
+        }}
+        time={formatClock(result.elapsedMs)}
+        photo={photoOf(compiled.key.targetSpeciesId)}
+        photoLabel={t('zoomLabel')}
+        wholeAnimal={challenge.photoFit === 'contain'}
+        onViewPhoto={() => viewer.open(compiled.key.targetSpeciesId)}
+        onContinue={actions.after}
+        onBoard={() => actions.board(true)}
+      />
+    );
+  }
 
   return (
     <WinScreen
@@ -54,7 +89,7 @@ export function ResultRoute() {
         failsLabel: t('failsLabelShort'),
         savedTitle: t('savedTitle'),
         seeBoard: t('seeBoard'),
-        rank: myRank(),
+        rank: actions.rankText(result.scored),
         newBestTitle: t('newBestTitle'),
         newBestBody: t('newBestBody'),
         pathTitle: t('pathTitle'),
@@ -90,43 +125,14 @@ export function ResultRoute() {
             copy={bonusCopy}
             photo={photoOf(bonus.key.targetSpeciesId)}
             scientificName={bonus.key.species[bonus.key.targetSpeciesId]?.scientificName ?? ''}
-            onAccept={() => startBonus(bonus)}
+            onAccept={actions.startBonus}
           />
         ) : undefined
       }
       onViewPhoto={() => viewer.open(compiled.key.targetSpeciesId)}
-      onBoard={() => void navigate(gamePaths.board(slug, challengeId))}
-      onHome={() => void navigate(gamePaths.home(slug))}
-      onPlayAgain={() => play(challengeId, false, Date.now())}
+      onBoard={() => actions.board()}
+      onHome={actions.home}
+      onPlayAgain={actions.playAgain}
     />
   );
-
-  /** En qué puesto va la marca propia, si llegó a la clasificación. */
-  function myRank(): string | null {
-    if (!result?.scored) return null;
-
-    const rows = rankedRows(entries, definition.demoScores ?? [], challengeId);
-    const mine = rows.find((row) => row.mine);
-    return mine ? t('rankFmt', { n: mine.rank, total: rows.length }) : null;
-  }
-
-  /** Siguiente reto marcado como extra tras el actual. */
-  function nextBonus() {
-    const index = definition.challenges.findIndex((item) => item.id === challengeId);
-    return index < 0
-      ? undefined
-      : definition.challenges.slice(index + 1).find((item) => item.bonus);
-  }
-
-  /** Acepta el reto extra. Puntúa si el jugador está registrado y no lo ha
-   *  jugado aún; si no, es partida libre. */
-  function startBonus(next: NonNullable<ReturnType<typeof nextBonus>>) {
-    const scored = !!player.player && !player.player.runs[next.id];
-    const started = scored ? player.startRun(next.id) : null;
-    play(next.id, scored, started?.runs[next.id]?.startedAt ?? Date.now());
-  }
-
-  function play(id: string, scored: boolean, startedAt: number) {
-    void navigate(gamePaths.play(slug, id), { state: { scored, startedAt } });
-  }
 }

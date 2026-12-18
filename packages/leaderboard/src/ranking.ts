@@ -11,13 +11,15 @@ export function compareEntries(a: ScoreEntry, b: ScoreEntry): number {
 /**
  * Une la clasificación publicada con las marcas propias aún sin sincronizar,
  * de modo que el jugador se ve en el marcador aunque no haya red. Todo lo que
- * está en cola lo generó este dispositivo, así que entra marcado como propio;
+ * está en cola lo generó este dispositivo; es propio si lo envió la identidad
+ * actual (en una tablet compartida, el jugador de ahora);
  * si una pendiente ya subió (mismo reto, nombre, tiempo y fallos) no se
  * duplica.
  */
 export function mergeWithPending(
   entries: readonly ScoreEntry[],
-  pending: readonly PendingScore[]
+  pending: readonly PendingScore[],
+  deviceId?: string
 ): readonly ScoreEntry[] {
   const published = new Set(entries.map(fingerprint));
 
@@ -30,7 +32,8 @@ export function mergeWithPending(
       elapsedMs: item.elapsedMs,
       fails: item.fails,
       createdAt: new Date(item.queuedAt).toISOString(),
-      mine: true,
+      // Sin identidad guardada (marcas antiguas) se asume propia, como antes.
+      mine: !item.deviceId || !deviceId || item.deviceId === deviceId,
     }))
     .filter((entry) => !published.has(fingerprint(entry)));
 

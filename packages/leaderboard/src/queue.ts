@@ -11,7 +11,7 @@ const MAX_QUEUED = 50;
  */
 export interface ScoreQueue {
   list(): readonly PendingScore[];
-  enqueue(draft: ScoreDraft): PendingScore;
+  enqueue(draft: ScoreDraft, deviceId?: string): PendingScore;
   remove(localId: string): void;
   markAttempt(localId: string): void;
 }
@@ -25,8 +25,14 @@ export function createScoreQueue(store: KeyValueStore, now: () => number = Date.
   return {
     list: read,
 
-    enqueue(draft) {
-      const pending: PendingScore = { ...draft, localId: randomId(), queuedAt: now(), attempts: 0 };
+    enqueue(draft, deviceId) {
+      const pending: PendingScore = {
+        ...draft,
+        localId: randomId(),
+        queuedAt: now(),
+        attempts: 0,
+        ...(deviceId ? { deviceId } : {}),
+      };
       write([...read(), pending]);
       return pending;
     },

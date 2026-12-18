@@ -22,7 +22,10 @@ const DEFAULT_PAGE_SIZE = 20;
 export interface LeaderboardService {
   /** `false` cuando no hay credenciales: el juego funciona igual, sin ranking. */
   readonly enabled: boolean;
+  /** Identidad actual del dispositivo; cambia con `renewDeviceId()`. */
   readonly deviceId: string;
+  /** Empieza una identidad nueva: el «Nuevo jugador» de una tablet compartida. */
+  renewDeviceId(): string;
   submit(draft: ScoreDraft): Promise<SubmitOutcome>;
   fetchTop(query: LeaderboardQuery): Promise<readonly ScoreEntry[]>;
   readCached(query: LeaderboardQuery): BoardSnapshot | null;
@@ -43,10 +46,13 @@ export interface LeaderboardServiceOptions {
   config?: LeaderboardConfig | undefined;
   store: KeyValueStore;
   deviceId: string;
+  /** Crea y guarda una identidad nueva. Sin él, la identidad no cambia nunca. */
+  renewDeviceId?: () => string;
 }
 
 export function createLeaderboardService(options: LeaderboardServiceOptions): LeaderboardService {
-  const { connect, deviceId } = options;
+  const { connect } = options;
+  let deviceId = options.deviceId;
   const pageSize = options.config?.pageSize ?? DEFAULT_PAGE_SIZE;
   const queue = createScoreQueue(options.store);
   const snapshots = createSnapshotStore(options.store);
@@ -61,7 +67,13 @@ export function createLeaderboardService(options: LeaderboardServiceOptions): Le
 
   return {
     enabled: connect !== null,
-    deviceId,
+    get deviceId() {
+      return deviceId;
+    },
+    renewDeviceId() {
+      deviceId = options.renewDeviceId?.() ?? deviceId;
+      return deviceId;
+    },
 
     async submit(draft) {
       const invalid = validateScore(draft);
@@ -69,7 +81,11 @@ export function createLeaderboardService(options: LeaderboardServiceOptions): Le
 
       const pending = getClient();
       if (!pending) {
-        return { status: 'queued', pending: queue.enqueue(draft), reason: 'leaderboard-disabled' };
+        return {
+          status: 'queued',
+          pending: queue.enqueue(draft, deviceId),
+          reason: 'leaderboard-disabled',
+        };
       }
 
       try {
@@ -78,7 +94,11 @@ export function createLeaderboardService(options: LeaderboardServiceOptions): Le
         // Este dispositivo ya tiene marca en este reto: no es un fallo de red,
         // y reintentarlo no cambiaría nada.
         if (isAlreadyPublished(error)) return { status: 'rejected', reason: 'already-published' };
-        return { status: 'queued', pending: queue.enqueue(draft), reason: describeError(error) };
+        return {
+          status: 'queued',
+          pending: queue.enqueue(draft, deviceId),
+          reason: describeError(error),
+        };
       }
     },
 
@@ -201,7 +221,8 @@ async function flushQueue(
   let published = 0;
   for (const item of queue.list()) {
     try {
-      await insert(client, item, deviceId);
+      // Cada marca sube con la identidad de quien la jugó.
+      await insert(client, item, item.deviceId ?? deviceId);
       queue.remove(item.localId);
       published += 1;
     } catch (error) {

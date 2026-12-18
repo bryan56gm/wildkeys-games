@@ -13,7 +13,7 @@ export {
   type LeaderboardService,
   type LeaderboardServiceOptions,
 } from './service.js';
-export { resolveDeviceId, randomId } from './device.js';
+export { resolveDeviceId, renewDeviceId, randomId } from './device.js';
 export { createScoreQueue, type ScoreQueue } from './queue.js';
 export { compareEntries, mergeWithPending, withRanks } from './ranking.js';
 export { LeaderboardProvider, useLeaderboardService } from './react/context.js';

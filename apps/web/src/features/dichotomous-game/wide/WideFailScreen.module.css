@@ -1,0 +1,137 @@
+/* Fallo en tablet y ordenador. Base: tablet vertical (700 px o más). */
+.fail {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 26px;
+}
+
+.mal {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.bola {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 99px;
+  background: var(--wk-red-100);
+  color: var(--wk-red-500);
+}
+
+.mal h1 {
+  font: 700 40px/1.2 var(--wk-font-serif);
+  color: var(--wk-red-600);
+}
+
+.mal > p {
+  font-size: 21px;
+  line-height: 1.55;
+  color: var(--wk-stone-600);
+  text-wrap: pretty;
+}
+
+.vuelta {
+  width: 100%;
+  padding: 16px 18px;
+  font-size: 19px;
+  line-height: 1.5;
+}
+
+.vuelta > span {
+  display: block;
+  margin-bottom: 3px;
+}
+
+.comp {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-content: center;
+  align-items: start;
+}
+
+.comp article {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 2px solid var(--wk-green-200);
+  border-radius: 22px;
+  background: var(--wk-white);
+}
+
+.comp article.err {
+  border-color: var(--wk-red-300);
+}
+
+.comp button {
+  display: block;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+
+.comp .foto {
+  aspect-ratio: 1 / 1;
+}
+
+/* Animales: marco 8:5 y el animal entero, nunca recortado. */
+.animal .foto {
+  aspect-ratio: 8 / 5;
+}
+
+.animal .foto img {
+  padding: 8px;
+  object-fit: contain;
+}
+
+.comp .txt {
+  padding: 18px 22px 20px;
+}
+
+.comp .txt b {
+  display: block;
+  margin-top: 4px;
+  font: 700 25px/1.25 var(--wk-font-serif);
+  color: var(--wk-stone-900);
+}
+
+.comp .txt em {
+  font: italic 400 16px/1.4 var(--wk-font-serif);
+  color: var(--wk-stone-600);
+}
+
+.err .txt > span {
+  color: var(--wk-red-600);
+}
+
+@container (min-width: 1000px) {
+  .fail {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 36px;
+    min-height: 0;
+  }
+
+  .mal {
+    justify-content: center;
+  }
+
+  .comp {
+    align-self: center;
+    min-height: 0;
+  }
+}
+
+@container (min-width: 1360px) {
+  .mal h1 {
+    font-size: 46px;
+  }
+}

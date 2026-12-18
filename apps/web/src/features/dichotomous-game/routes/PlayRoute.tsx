@@ -12,12 +12,15 @@ import {
 } from '@wkg/game-engine';
 import { FALLBACK_LOCALE } from '@/app/i18n/locale';
 import { useLocale } from '@/app/i18n/locale';
-import { useChallengeCopy } from '../hooks/use-game-copy';
+import { optionalText, useChallengeCopy } from '../hooks/use-game-copy';
 import { useFinishRun } from '../hooks/use-finish-run';
 import { usePhotoViewer } from '../hooks/use-photo-viewer';
 import { useSpeciesPhoto } from '../hooks/use-species-photo';
 import { FailScreen } from '../screens/FailScreen';
-import { PlayScreen } from '../screens/PlayScreen';
+import { PlayScreen, type PlayScreenProps } from '../screens/PlayScreen';
+import { useWideLayout } from '../wide/use-wide-layout';
+import { WideFailScreen } from '../wide/WideFailScreen';
+import { WidePlayScreen } from '../wide/WidePlayScreen';
 import { useGameSession } from '../session-context';
 import { gamePaths } from './paths';
 
@@ -34,6 +37,7 @@ export function PlayRoute() {
   const { finish } = useFinishRun();
   const photoOf = useSpeciesPhoto();
   const viewer = usePhotoViewer();
+  const wide = useWideLayout();
   const slug = definition.slug;
 
   /**
@@ -98,52 +102,78 @@ export function PlayRoute() {
 
   if (state.status === 'failed' && state.wrongSpeciesId) {
     const wrong = speciesById(compiled, state.wrongSpeciesId);
+    const failCopy = {
+      title: t('failTitle'),
+      body: optionalText(t, `${challengeId}.failBody`, 'failBody'),
+      youGot: t('youGot'),
+      backToStep: t('backToStep'),
+      resumeNote: t('resumeFmt', { n: currentStepLabel(compiled, state) }),
+      retry: t('retryLabel'),
+    };
+    const wrongName = resolveText(wrong.name, locale, FALLBACK_LOCALE);
+    const retry = () => dispatch({ type: 'DISMISS_FAILURE' });
+
+    if (wide) {
+      return (
+        <WideFailScreen
+          copy={failCopy}
+          wholeAnimal={challenge.photoFit === 'contain'}
+          wrong={{
+            name: wrongName,
+            scientificName: wrong.scientificName,
+            photo: photoOf(wrong.id),
+            onView: () => viewer.open(wrong.id),
+          }}
+          target={{
+            ...photo,
+            kicker: t('yourTarget'),
+            onView: () => viewer.open(compiled.key.targetSpeciesId),
+          }}
+          onRetry={retry}
+        />
+      );
+    }
+
     return (
       <FailScreen
         wrongPhoto={photoOf(wrong.id)}
         onViewPhoto={() => viewer.open(wrong.id)}
-        copy={{
-          title: t('failTitle'),
-          body: t('failBody'),
-          youGot: t('youGot'),
-          backToStep: t('backToStep'),
-          resumeNote: t('resumeFmt', { n: currentStepLabel(compiled, state) }),
-          retry: t('retryLabel'),
-        }}
-        wrong={{
-          name: resolveText(wrong.name, locale, FALLBACK_LOCALE),
-          scientificName: wrong.scientificName,
-        }}
-        onRetry={() => dispatch({ type: 'DISMISS_FAILURE' })}
+        copy={failCopy}
+        wrong={{ name: wrongName, scientificName: wrong.scientificName }}
+        onRetry={retry}
       />
     );
   }
 
-  return (
-    <PlayScreen
-      copy={{
-        yourTarget: t('yourTarget'),
-        stepWord: t('stepWord'),
-        zoomLabel: t('zoomLabel'),
-        suspects: copy.suspects,
-        remaining: copy.remaining(reachableSpecies(compiled, state.nodeId).length),
-        trailTitle: t('trailTitle'),
-        undo: t('backStep'),
-        fails: state.fails > 0 ? t('failsFmt', { n: state.fails }) : null,
-        progressLabel: t('keyLabel'),
-      }}
-      locale={locale}
-      target={photo}
-      stepLabel={currentStepLabel(compiled, state)}
-      progress={progressRatio(compiled, state)}
-      species={speciesInPlay(compiled, state)}
-      speciesColumns={challenge.speciesColumns}
-      nodeTitle={resolveText(currentNode(compiled, state).title, locale, FALLBACK_LOCALE)}
-      options={currentNode(compiled, state).options}
-      trail={state.trail}
-      onPick={(optionIndex) => dispatch({ type: 'PICK', optionIndex })}
-      onUndo={() => dispatch({ type: 'UNDO' })}
-      onZoom={() => viewer.open(compiled.key.targetSpeciesId)}
-    />
+  const playProps: PlayScreenProps = {
+    copy: {
+      yourTarget: t('yourTarget'),
+      stepWord: t('stepWord'),
+      zoomLabel: t('zoomLabel'),
+      suspects: copy.suspects,
+      remaining: copy.remaining(reachableSpecies(compiled, state.nodeId).length),
+      trailTitle: t('trailTitle'),
+      undo: t('backStep'),
+      fails: state.fails > 0 ? t('failsFmt', { n: state.fails }) : null,
+      progressLabel: t('keyLabel'),
+    },
+    locale,
+    target: photo,
+    stepLabel: currentStepLabel(compiled, state),
+    progress: progressRatio(compiled, state),
+    species: speciesInPlay(compiled, state),
+    speciesColumns: challenge.speciesColumns,
+    nodeTitle: resolveText(currentNode(compiled, state).title, locale, FALLBACK_LOCALE),
+    options: currentNode(compiled, state).options,
+    trail: state.trail,
+    onPick: (optionIndex) => dispatch({ type: 'PICK', optionIndex }),
+    onUndo: () => dispatch({ type: 'UNDO' }),
+    onZoom: () => viewer.open(compiled.key.targetSpeciesId),
+  };
+
+  return wide ? (
+    <WidePlayScreen {...playProps} wholeAnimal={challenge.photoFit === 'contain'} />
+  ) : (
+    <PlayScreen {...playProps} />
   );
 }

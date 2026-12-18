@@ -17,6 +17,8 @@ export const gamePaths = {
   /** El resultado tiene URL propia: así sobrevive a una recarga y se puede
    *  volver a él sin repetir la partida. */
   result: (slug: string, challengeId: string) => `/${slug}/resultado/${challengeId}`,
+  /** Después de ganar: el camino correcto y lo siguiente (maqueta grande). */
+  after: (slug: string, challengeId: string) => `/${slug}/resultado/${challengeId}/despues`,
   board: (slug: string, challengeId?: string) =>
     challengeId ? `/${slug}/marcador/${challengeId}` : `/${slug}/marcador`,
 } as const;
@@ -26,6 +28,7 @@ export const gameRoutePatterns = {
   register: 'registro',
   play: 'jugar/:challengeId',
   result: 'resultado/:challengeId',
+  after: 'resultado/:challengeId/despues',
   board: 'marcador',
   boardChallenge: 'marcador/:challengeId',
 } as const;

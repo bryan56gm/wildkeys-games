@@ -1,0 +1,121 @@
+/*
+ * Diálogos de la maqueta grande, centrados en el área visible. El `<dialog>`
+ * de `@wkg/ui` ya mide el hueco que deja el teclado de la tablet; aquí solo
+ * se cambia la tarjeta. Doble clase para ganar a la disposición base.
+ */
+.dialog.dialog > div {
+  gap: 18px;
+  align-items: stretch;
+  width: 100%;
+  max-width: 620px;
+  padding: 34px;
+  border-radius: 26px;
+  font-family: var(--wk-sans, inherit);
+  text-align: left;
+}
+
+.dlg {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dlg h2 {
+  margin: 6px 0 8px;
+  font: 700 32px/1.25 var(--wk-font-serif);
+  color: var(--wk-green-800);
+  text-wrap: pretty;
+}
+
+.dlg p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--wk-stone-600);
+  text-wrap: pretty;
+}
+
+.dlg label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--wk-green-800);
+}
+
+.dlg input {
+  width: 100%;
+  height: 64px;
+  padding: 0 20px;
+  border: 2px solid var(--wk-green-300);
+  border-radius: 16px;
+  background: var(--wk-white);
+  font: 700 21px var(--wk-sans, inherit);
+  color: var(--wk-green-800);
+}
+
+.dlg input::placeholder {
+  color: var(--wk-stone-500);
+  font-weight: 400;
+}
+
+.dlg input[aria-invalid='true'] {
+  border-color: var(--wk-red-300);
+}
+
+.dlg .error {
+  min-height: 20px;
+  margin-top: 6px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #b91c1c;
+}
+
+.aviso {
+  display: flex;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--wk-amber-300);
+  border-radius: 16px;
+  background: var(--wk-amber-50);
+  color: var(--wk-amber-800);
+}
+
+.aviso svg {
+  flex: none;
+}
+
+.dlg .aviso p {
+  font-size: 15px;
+  color: var(--wk-amber-900);
+}
+
+.dos {
+  display: flex;
+  gap: 12px;
+}
+
+.dos > button:first-child {
+  width: auto;
+  white-space: nowrap;
+}
+
+.dos > button:last-child {
+  padding: 0 12px;
+}
+
+@media (min-width: 1000px) {
+  .wideReg.wideReg > div {
+    max-width: 940px;
+  }
+
+  .reg {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 36px;
+  }
+
+  .reg .dos {
+    align-self: end;
+  }
+}

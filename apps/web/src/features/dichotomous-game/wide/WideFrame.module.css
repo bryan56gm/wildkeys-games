@@ -1,0 +1,272 @@
+/*
+ * Marco de la maqueta grande: fondo, cabecera y lienzo. Es el contenedor de
+ * las consultas `@container` de todas las pantallas.
+ */
+.wk {
+  --wk-muted-ink: #6b645f;
+  --wk-pill-border: #b5dfc4;
+  --wk-line: #d6e9dc;
+  --wk-option-border: #d6d3d1;
+  --wk-photo-border: #cfe6d7;
+  --wk-fiesta-mid: #1a5c42;
+  --wk-sans: 'Inter Variable', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  container-type: inline-size;
+  position: relative;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--wk-stone-50) radial-gradient(var(--wk-green-100) 1.2px, transparent 1.6px) 0 0 /
+    24px 24px;
+  color: var(--wk-stone-900);
+  font-family: var(--wk-sans);
+}
+
+.wk :is(h1, h2, h3, p, ol, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wk :is(button, a, input):focus-visible {
+  outline: 3px solid var(--wk-green-400);
+  outline-offset: 3px;
+}
+
+.fiesta {
+  overflow: hidden;
+  background: linear-gradient(
+    180deg,
+    #0d2f27 0%,
+    #134539 24%,
+    var(--wk-fiesta-mid) 52%,
+    #237050 78%,
+    #2c8259 100%
+  );
+  color: var(--wk-white);
+}
+
+.app {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 0 40px 28px;
+}
+
+/* La clasificación ocupa justo la pantalla: si la lista es larga, se
+   desplaza la lista y los botones quedan siempre a la vista. */
+.fixed {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+/* ── Cabecera ─────────────────────────────────────────────── */
+.top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 0 18px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--wk-green-500);
+  text-align: left;
+  cursor: pointer;
+}
+
+.marca b {
+  display: block;
+  font: 700 21px/1.1 var(--wk-font-serif);
+  color: var(--wk-green-800);
+}
+
+.marca small {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--wk-green-600);
+}
+
+.light .marca {
+  color: var(--wk-green-200);
+}
+
+.light .marca b {
+  color: var(--wk-white);
+}
+
+.light .marca small {
+  color: var(--wk-green-200);
+}
+
+.acc {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang {
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--wk-stone-200);
+  border-radius: 99px;
+  background: var(--wk-white);
+}
+
+.lang button {
+  min-width: 48px;
+  height: 44px;
+  border: 0;
+  border-radius: 99px;
+  background: none;
+  color: var(--wk-stone-600);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.lang button[aria-pressed='true'] {
+  background: var(--wk-green-600);
+  color: var(--wk-white);
+}
+
+.pil {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 50px;
+  padding: 0 18px;
+  border: 1px solid var(--wk-stone-200);
+  border-radius: 99px;
+  background: var(--wk-white);
+  color: var(--wk-green-700);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reloj {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 22px;
+  border: 1px solid var(--wk-green-150);
+  border-radius: 99px;
+  background: var(--wk-green-50);
+  color: var(--wk-green-700);
+  font: 700 24px var(--wk-font-mono);
+}
+
+.reloj i {
+  width: 9px;
+  height: 9px;
+  border-radius: 9px;
+  background: var(--wk-green-400);
+}
+
+.ronda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 54px;
+  height: 54px;
+  border: 0;
+  border-radius: 99px;
+  background: #f0efee;
+  color: var(--wk-stone-900);
+  cursor: pointer;
+}
+
+/* ── Fondos ───────────────────────────────────────────────── */
+.lomas {
+  position: absolute;
+  inset: auto 0 0;
+  display: block;
+  width: 100%;
+  height: 230px;
+}
+
+.papel {
+  position: absolute;
+  display: block;
+  border-radius: 2px;
+  animation: cae 1.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes cae {
+  from {
+    transform: translateY(-110vh) rotate(-260deg);
+  }
+}
+
+.prado {
+  display: none;
+  position: absolute;
+  background: var(--wk-green-100);
+}
+
+.cancha {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 715px;
+  background: linear-gradient(180deg, #0d2f27, var(--wk-fiesta-mid) 60%, #2c8259);
+  clip-path: ellipse(130% 100% at 50% 0);
+}
+
+@container (min-width: 1000px) {
+  .top {
+    padding: 16px 0 14px;
+  }
+
+  .lomas {
+    height: 160px;
+  }
+
+  .prado {
+    display: block;
+    inset: 0 0 0 auto;
+    width: 53%;
+    height: auto;
+    clip-path: ellipse(100% 88% at 100% 50%);
+  }
+
+  .cancha {
+    inset: 0 auto 0 0;
+    width: 50%;
+    height: auto;
+    clip-path: ellipse(100% 88% at 0 50%);
+  }
+}
+
+@container (min-width: 1360px) {
+  .app {
+    max-width: 1400px;
+    padding: 0 48px 32px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .papel {
+    animation: none;
+  }
+}
